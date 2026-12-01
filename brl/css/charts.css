@@ -1,0 +1,1232 @@
+/* Graficos da BRL (gerados por gen/charts.py).
+   As cores passam pelos tokens --g-*, definidos em "cores" logo abaixo a partir
+   dos tokens do style.css (o segundo valor de var() e reserva).
+   Texto nunca usa cor de serie: ouro e montadoras ficam so em barras e marcas. */
+
+.grafico {
+  container-type: inline-size;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 1.25rem 1rem;
+  background: var(--g-sup);
+  color: var(--g-tx);
+  border: 1px solid var(--g-regua);
+  border-radius: 2px;
+  font-family: var(--texto, "Barlow"), sans-serif;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.grafico *,
+.grafico *::before,
+.grafico *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- cores ---------- */
+
+/* Claro e escuro usam o interruptor do style.css (--m-claro / --m-escuro): o modo
+   ligado vale "initial" (usa o valor) e o outro fica vazio. Assim a regra de
+   seletores (sistema, botao invertido, impressao clara) existe num lugar so.
+   Sem o style.css, :where() deixa tudo no claro. */
+:where(:root) {
+  --m-claro: initial;
+  --m-escuro: ;
+}
+
+.grafico {
+  --g-sup: var(--sup, #FFFFFF);
+  --g-sup-2: var(--sup-2, #F4F6F8);
+  --g-tx: var(--texto-cor, #0E1B2C);
+  --g-tx2: var(--texto-2, #55616F);
+  --g-regua: var(--regua-cor, #D9DFE6);
+  /* tema da temporada: .tema-sN no style.css, ja com valor para cada modo */
+  --g-acento: var(--acento, var(--serie, #2F4A6D));
+  --g-acento-forte: var(--acento-forte, #0E1B2C);
+  --g-acento-escuro: var(--acento-sobre-escuro, #E0BE6A);
+  /* faixa do campeao: escura nos dois modos */
+  --g-camp: var(--m-claro, #0E1B2C) var(--m-escuro, #332B14);
+  --g-camp-trilho: var(--m-claro, #17283F) var(--m-escuro, #4A3F1E);
+  --g-camp-2: var(--m-claro, #A9B6C6) var(--m-escuro, #C9BE9C);
+  --g-camp-ouro: var(--ouro-claro, #E0BE6A);
+  --g-ouro: var(--ouro, #B8902F);
+  /* montadoras: o nome vem sempre escrito */
+  --g-ford: var(--ford, #1D4ED8);
+  --g-honda: var(--honda, #C0152F);
+  --g-toyota: var(--toyota, var(--honda, #C0152F));
+  --g-chevrolet: var(--m-claro, #D97706) var(--m-escuro, #C27C0E);
+  /* comparativo: trio validado para daltonismo nos dois modos */
+  --g-s1: var(--m-claro, #0D9488) var(--m-escuro, #2AA198);
+  --g-s2: var(--m-claro, #B3121F) var(--m-escuro, #D9485F);
+  --g-s3: var(--m-claro, #2563A8) var(--m-escuro, #3F7FE0);
+}
+
+/* temporada 3: no escuro o tema vira ouro, que aqui e reservado ao campeao */
+.tema-s3 .grafico {
+  --g-acento: var(--serie, #2F4A6D);
+  --g-acento-forte: var(--m-claro, #0E1B2C) var(--m-escuro, #B7CBE8);
+}
+
+/* ---------- legenda ---------- */
+
+.grafico figcaption {
+  display: block;
+  margin: 0 0 1.25rem;
+  padding: 0 0 0.875rem;
+  border-bottom: 1px solid var(--g-regua);
+}
+
+.grafico figcaption strong {
+  display: block;
+  font-family: var(--titulo, "Barlow Condensed"), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.grafico .g-descricao {
+  display: block;
+  margin-top: 0.375rem;
+  color: var(--g-tx2);
+}
+
+.grafico .g-descricao {
+  max-width: 60ch;
+  font-size: 0.9375rem;
+}
+
+/* ---------- listas e linhas ---------- */
+
+.grafico .g-lista,
+.grafico .g-grupos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* celular: posicao, nome e valor na primeira linha; barra embaixo */
+.grafico .g-item {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "posicao nome valor"
+    ".       barra barra";
+  column-gap: 0.625rem;
+  row-gap: 0.3125rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.5rem 0;
+}
+
+.grafico .g-posicao {
+  grid-area: posicao;
+  color: var(--g-tx2);
+  font-family: var(--titulo, "Barlow Condensed"), sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.grafico .g-nome {
+  grid-area: nome;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.grafico .g-titular {
+  font-weight: 500;
+}
+
+.grafico .g-item--lider .g-titular {
+  font-weight: 700;
+}
+
+.grafico .g-detalhe {
+  display: block;
+  color: var(--g-tx2);
+  font-size: 0.8125rem;
+}
+
+/* campeao: rotulo escrito + filete ouro; o texto continua escuro */
+.grafico .g-selo {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0 0.3125rem;
+  border: 1px solid var(--g-ouro);
+  border-left-width: 4px;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.grafico .g-valor,
+.grafico .g-diferenca {
+  grid-area: valor;
+  font-family: var(--titulo, "Barlow Condensed"), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.grafico .g-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ancora o texto oculto dentro da linha, sem criar rolagem horizontal */
+.grafico .g-valor,
+.grafico .g-diferenca {
+  position: relative;
+}
+
+/* ---------- barras ---------- */
+
+.grafico .g-barra {
+  grid-area: barra;
+  display: block;
+  align-self: center;
+  height: 0.5rem;
+  background: var(--g-sup-2);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.grafico .g-preenchimento {
+  display: block;
+  height: 100%;
+  background: var(--g-acento);
+  border-radius: 0 2px 2px 0;
+}
+
+.grafico .g-item--lider .g-preenchimento {
+  background: var(--g-ouro);
+}
+
+/* disputa do titulo: o trecho que falta fica visivel, separado por 2px */
+.grafico .g-barra--falta {
+  background: var(--g-regua);
+}
+
+.grafico .g-barra--falta .g-preenchimento {
+  border-right: 2px solid var(--g-sup);
+  border-radius: 0;
+}
+
+.grafico .g-item--lider .g-barra--falta .g-preenchimento {
+  border-right: 0;
+}
+
+/* ---------- montadoras ---------- */
+
+/* a marca vem sempre com o nome escrito: ford e honda tem a mesma luminosidade */
+
+
+
+.grafico--montadoras .g-item {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "nome    valor"
+    "barra   barra"
+    "detalhe detalhe";
+  row-gap: 0.5rem;
+  padding: 0.75rem 0;
+}
+
+.grafico--montadoras .g-titular {
+  font-family: var(--titulo, "Barlow Condensed"), sans-serif;
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.grafico--montadoras .g-valor {
+  font-size: 2rem;
+}
+
+.grafico--montadoras .g-barra {
+  height: 1.25rem;
+}
+
+.grafico--montadoras .g-detalhe {
+  grid-area: detalhe;
+}
+
+.grafico--montadoras .g-item--ford .g-preenchimento {
+  background: var(--g-ford);
+}
+
+.grafico--montadoras .g-item--honda .g-preenchimento {
+  background: var(--g-honda);
+}
+
+.grafico--montadoras .g-item--toyota .g-preenchimento {
+  background: var(--g-toyota);
+}
+
+.grafico--montadoras .g-item--chevrolet .g-preenchimento {
+  background: var(--g-chevrolet);
+}
+
+/* ---------- duelos ---------- */
+
+.grafico .g-grupos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem 2rem;
+}
+
+.grafico .g-grupo {
+  min-width: 0;
+  margin: 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--g-regua);
+}
+
+.grafico .g-grupo-nome {
+  margin: 0;
+  font-family: var(--titulo, "Barlow Condensed"), sans-serif;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.grafico .g-resumo {
+  margin: 0.125rem 0 0.375rem;
+  color: var(--g-tx2);
+  font-size: 0.8125rem;
+}
+
+.grafico--duelos .g-item {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "nome  valor"
+    "barra barra";
+  padding: 0.375rem 0;
+}
+
+/* ---------- largura do proprio grafico (nao da tela) ---------- */
+
+@container (min-width: 36rem) {
+  .grafico--pilotos .g-item,
+  .grafico--equipes .g-item {
+    grid-template-columns: 1.5rem 15rem minmax(0, 1fr) 3rem;
+    grid-template-areas: "posicao nome barra valor";
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.375rem 0;
+  }
+
+  .grafico--titulo .g-item {
+    grid-template-columns: 1.5rem 15rem minmax(0, 1fr) 3.5rem;
+    grid-template-areas: "posicao nome barra valor";
+    align-items: center;
+    column-gap: 0.75rem;
+  }
+
+  .grafico .g-grupos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 60rem) {
+  .grafico .g-grupos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 40rem) {
+  .grafico {
+    padding: 1.75rem;
+  }
+}
+
+/* ================= acabamento ================= */
+
+.grafico .icone {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+.grafico .g-preenchimento {
+  background: var(--g-acento);
+  transform-origin: left center;
+}
+
+/* hierarquia: podio cheio, restante mais leve */
+.grafico--pilotos .g-preenchimento,
+.grafico--equipes .g-preenchimento,
+.grafico--duelos .g-preenchimento {
+  opacity: 0.7;
+}
+
+.grafico .g-item--podio .g-preenchimento,
+.grafico .g-item--frente .g-preenchimento {
+  opacity: 1;
+}
+
+.grafico .g-item {
+  border-radius: 2px;
+  transition: background-color 0.18s ease;
+}
+
+.grafico .g-barra {
+  transition: filter 0.18s ease;
+}
+
+.grafico .g-posicao {
+  transition: transform 0.18s ease;
+}
+
+.grafico .g-item--podio {
+  margin-bottom: 0.25rem;
+  padding-right: 0.5rem;
+  padding-left: 0.25rem;
+  background: var(--g-sup-2);
+}
+
+.grafico .g-item--podio .g-barra {
+  height: 0.625rem;
+  background-color: var(--g-sup);
+}
+
+.grafico .g-item--podio .g-posicao {
+  color: var(--g-tx);
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.grafico .g-item--podio .g-titular {
+  font-weight: 700;
+}
+
+.grafico .g-item--podio .g-barra--falta {
+  background-color: var(--g-regua);
+}
+
+.grafico .g-item--podio .g-barra--falta .g-preenchimento {
+  border-right-color: var(--g-sup-2);
+}
+
+/* campeao: faixa escura, o ponto mais forte do grafico */
+.grafico .g-item--lider {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  background: var(--g-camp);
+  box-shadow: inset 3px 0 0 var(--g-camp-ouro);
+  color: #FFFFFF;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.grafico .g-item--lider .g-posicao {
+  color: var(--g-acento-escuro);
+  font-size: 1.75rem;
+}
+
+.grafico .g-item--lider .g-titular {
+  font-size: 1.0625rem;
+}
+
+.grafico .g-item--lider .g-detalhe {
+  color: var(--g-camp-2);
+}
+
+.grafico .g-item--lider .g-valor {
+  font-size: 1.625rem;
+}
+
+.grafico .g-item--lider .g-barra {
+  background-color: var(--g-camp-trilho);
+}
+
+.grafico .g-item--lider .g-preenchimento {
+  background: var(--g-camp-ouro);
+}
+
+
+.grafico .g-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.grafico .g-selo .icone {
+  color: var(--g-ouro);
+}
+
+.grafico .g-item--lider .g-selo {
+  border-color: var(--g-camp-ouro);
+  background: var(--g-camp-ouro);
+  color: #0E1B2C;
+}
+
+.grafico .g-item--lider .g-selo .icone {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .grafico .g-item:not(.g-item--lider):hover {
+    background-color: var(--g-sup-2);
+  }
+
+  .grafico .g-item--podio:not(.g-item--lider):hover {
+    background-color: var(--g-regua);
+  }
+
+  .grafico .g-item:hover .g-barra {
+    filter: saturate(1.25) brightness(1.1);
+  }
+
+  .grafico .g-item:hover .g-posicao {
+    transform: scale(1.15);
+  }
+}
+
+/* ---------- comparativo ---------- */
+
+.grafico .g-metricas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grafico .g-metrica {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--g-regua);
+}
+
+.grafico .g-metrica-nome {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--titulo, "Barlow Condensed"), sans-serif;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.grafico--comparativo .g-item {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "nome  valor"
+    "barra barra";
+  padding: 0.375rem 0;
+}
+
+.grafico--comparativo .g-nome {
+  font-size: 0.875rem;
+}
+
+.grafico--comparativo .g-valor {
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.grafico--comparativo .g-barra {
+  height: 0.75rem;
+}
+
+/* uma cor por temporada; o nome vem sempre escrito */
+.grafico--comparativo .g-item--s1 .g-preenchimento {
+  background: var(--g-s1);
+}
+
+.grafico--comparativo .g-item--s2 .g-preenchimento {
+  background: var(--g-s2);
+}
+
+.grafico--comparativo .g-item--s3 .g-preenchimento {
+  background: var(--g-s3);
+}
+
+/* ---------- evolucao de posicoes ---------- */
+
+.grafico .g-inclinacao {
+  --g-altura: 2.25rem;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(3rem, 1fr) minmax(0, 10.5rem);
+  grid-template-rows: auto auto;
+  max-width: 44rem;
+}
+
+.grafico .g-eixo {
+  grid-row: 1;
+  padding-bottom: 0.5rem;
+  color: var(--g-tx2);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.grafico .g-eixo--s2 {
+  grid-column: 1;
+  padding-right: 0.625rem;
+  text-align: right;
+}
+
+.grafico .g-eixo--s3 {
+  grid-column: 3;
+  padding-left: 0.625rem;
+}
+
+.grafico .g-coluna {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(var(--g-linhas), var(--g-altura));
+}
+
+.grafico .g-coluna--s2 {
+  grid-column: 1;
+}
+
+.grafico .g-coluna--s3 {
+  grid-column: 3;
+}
+
+.grafico .g-trilhas {
+  grid-column: 2;
+  grid-row: 2;
+  display: block;
+  width: 100%;
+  height: calc(var(--g-linhas) * var(--g-altura));
+  overflow: visible;
+}
+
+.grafico .g-trilha {
+  fill: none;
+  stroke: var(--g-acento-forte);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  transition: opacity 0.18s ease, stroke-width 0.18s ease;
+}
+
+.grafico .g-trilha.g-caiu {
+  stroke: var(--g-tx2);
+  stroke-width: 2px;
+  stroke-dasharray: 6 5;
+}
+
+.grafico .g-marco {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  font-family: var(--titulo, "Barlow Condensed"), sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.18s ease;
+}
+
+.grafico .g-coluna--s2 .g-marco {
+  justify-content: flex-end;
+  padding-right: 0.625rem;
+}
+
+.grafico .g-coluna--s3 .g-marco {
+  padding-left: 0.625rem;
+}
+
+/* pontas das trilhas: ponto cheio se subiu, vazado se caiu */
+.grafico .g-marco::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-top: -0.3125rem;
+  border: 2px solid var(--g-acento-forte);
+  border-radius: 50%;
+  background: var(--g-acento-forte);
+  box-shadow: 0 0 0 2px var(--g-sup);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.grafico .g-marco.g-caiu::after {
+  border-color: var(--g-tx2);
+  background: var(--g-sup);
+}
+
+.grafico .g-coluna--s2 .g-marco::after {
+  right: -0.3125rem;
+}
+
+.grafico .g-coluna--s3 .g-marco::after {
+  left: -0.3125rem;
+}
+
+.grafico .g-marco b {
+  flex: none;
+  min-width: 1.5rem;
+  text-align: right;
+}
+
+.grafico .g-ficha {
+  min-width: 0;
+  font-family: var(--texto, "Barlow"), sans-serif;
+  line-height: 1.15;
+}
+
+.grafico .g-quem {
+  display: block;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grafico .g-sentido {
+  display: flex;
+  align-items: center;
+  gap: 0.1875rem;
+  color: var(--g-tx2);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* a seta do projeto aponta para a direita */
+.grafico .icone.g-icone--subiu {
+  transform: rotate(-90deg);
+}
+
+.grafico .icone.g-icone--caiu {
+  transform: rotate(90deg);
+}
+
+.grafico .g-tabela {
+  width: 100%;
+  min-width: 0;
+  margin: 1.5rem 0 0;
+  border-collapse: collapse;
+  background: transparent;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.grafico .g-tabela th,
+.grafico .g-tabela td {
+  padding: 0.4375rem 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--g-regua);
+  background: transparent;
+  color: var(--g-tx);
+  font-family: var(--texto, "Barlow"), sans-serif;
+  font-size: inherit;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  vertical-align: middle;
+}
+
+.grafico .g-tabela thead th {
+  color: var(--g-tx2);
+  font-weight: 700;
+}
+
+.grafico .g-tabela tbody th {
+  font-weight: 500;
+}
+
+.grafico .g-tabela abbr {
+  text-decoration: none;
+}
+
+.grafico .g-tabela td .icone {
+  margin-right: 0.25rem;
+}
+
+.grafico .g-tabela tbody tr {
+  transition: background-color 0.18s ease;
+}
+
+/* apontar um piloto (no desenho ou na tabela) isola a trilha dele.
+   Escopo no proprio figure, sem id: o grafico pode se repetir na pagina. */
+@media (hover: hover) {
+  .grafico .g-tabela tbody tr:hover {
+    background: var(--g-sup-2);
+  }
+
+  .grafico--evolucao:has(.g-marco:hover, tbody tr:hover) :is(.g-trilha, .g-marco) {
+    opacity: 0.2;
+  }
+
+  .grafico--evolucao:has(.g-t1:is(.g-marco, tr):hover) .g-t1:is(.g-trilha, .g-marco),
+  .grafico--evolucao:has(.g-t2:is(.g-marco, tr):hover) .g-t2:is(.g-trilha, .g-marco),
+  .grafico--evolucao:has(.g-t3:is(.g-marco, tr):hover) .g-t3:is(.g-trilha, .g-marco),
+  .grafico--evolucao:has(.g-t4:is(.g-marco, tr):hover) .g-t4:is(.g-trilha, .g-marco),
+  .grafico--evolucao:has(.g-t5:is(.g-marco, tr):hover) .g-t5:is(.g-trilha, .g-marco),
+  .grafico--evolucao:has(.g-t6:is(.g-marco, tr):hover) .g-t6:is(.g-trilha, .g-marco),
+  .grafico--evolucao:has(.g-t7:is(.g-marco, tr):hover) .g-t7:is(.g-trilha, .g-marco),
+  .grafico--evolucao:has(.g-t8:is(.g-marco, tr):hover) .g-t8:is(.g-trilha, .g-marco),
+  .grafico--evolucao:has(.g-t9:is(.g-marco, tr):hover) .g-t9:is(.g-trilha, .g-marco),
+  .grafico--evolucao:has(.g-t10:is(.g-marco, tr):hover) .g-t10:is(.g-trilha, .g-marco) {
+    opacity: 1;
+  }
+}
+
+/* ---------- largura do proprio grafico ---------- */
+
+@container (min-width: 36rem) {
+  .grafico--pilotos .g-item--podio,
+  .grafico--equipes .g-item--podio,
+  .grafico--titulo .g-item--podio {
+    padding: 0.5rem 0.5rem 0.5rem 0.25rem;
+  }
+
+  .grafico--pilotos .g-item--lider,
+  .grafico--equipes .g-item--lider,
+  .grafico--titulo .g-item--lider {
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+  }
+
+  .grafico .g-inclinacao {
+    grid-template-columns: 3rem minmax(0, 1fr) 14rem;
+  }
+
+  .grafico .g-tabela {
+    max-width: 44rem;
+    font-size: 0.9375rem;
+  }
+}
+
+@container (min-width: 44rem) {
+  .grafico .g-metricas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grafico .g-metrica-nome {
+    min-height: 2.4em;
+    align-items: flex-start;
+  }
+}
+
+/* ---------- temporada 1: tabela de posicoes ---------- */
+
+.grafico .g-posicoes {
+  width: 100%;
+  min-width: 0;
+  max-width: 44rem;
+  margin: 0;
+  border-collapse: collapse;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.grafico .g-posicoes th,
+.grafico .g-posicoes td {
+  padding: 0.5rem 0.375rem;
+  border: 0;
+  border-bottom: 1px solid var(--g-regua);
+  background: transparent;
+  color: var(--g-tx);
+  font-family: var(--texto, "Barlow"), sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+  vertical-align: middle;
+}
+
+.grafico .g-posicoes thead th {
+  color: var(--g-tx2);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.grafico .g-posicoes abbr {
+  text-decoration: none;
+}
+
+.grafico .g-posicoes tr > :first-child:not([colspan]) {
+  width: 2.75rem;
+  font-weight: 700;
+}
+
+.grafico .g-posicoes tr > :last-child:not([colspan]) {
+  text-align: right;
+}
+
+.grafico .g-posicoes tbody .g-titular {
+  font-weight: 500;
+}
+
+.grafico .g-posicoes .g-grupo-linha th {
+  padding-top: 1.125rem;
+  border-bottom: 2px solid var(--g-regua);
+  font-family: var(--titulo, "Barlow Condensed"), sans-serif;
+  font-size: 1.1875rem;
+  font-weight: 800;
+}
+
+.grafico .g-sem-total {
+  color: var(--g-tx2);
+  font-size: 0.8125rem;
+}
+
+.grafico .g-posicoes .g-linha-campeao > * {
+  background: var(--g-camp);
+  color: #FFFFFF;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.grafico .g-linha-campeao .g-titular {
+  font-weight: 700;
+}
+
+.grafico .g-linha-campeao .g-detalhe,
+.grafico .g-linha-campeao .g-sem-total {
+  color: var(--g-camp-2);
+}
+
+.grafico .g-linha-campeao .g-selo {
+  border-color: var(--g-camp-ouro);
+  background: var(--g-camp-ouro);
+  color: #0E1B2C;
+}
+
+.grafico .g-linha-campeao .g-selo .icone {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .grafico .g-posicoes tbody tr:not(.g-linha-campeao, .g-grupo-linha):hover > * {
+    background: var(--g-sup-2);
+  }
+}
+
+/* ---------- chaveamento ---------- */
+
+.grafico .g-chave,
+.grafico .g-vagas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grafico .g-fase {
+  min-width: 0;
+  margin: 0;
+}
+
+/* celular: fases empilhadas, ligadas por um traco dourado */
+.grafico .g-fase + .g-fase::before {
+  content: "";
+  display: block;
+  width: 3px;
+  height: 1.75rem;
+  margin: 0.5rem auto;
+  background: var(--g-ouro);
+}
+
+.grafico .g-fase-nome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 0.5rem;
+  margin: 0 0 0.625rem;
+  font-family: var(--titulo, "Barlow Condensed"), sans-serif;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.grafico .g-fase-nome span {
+  color: var(--g-tx2);
+  font-family: var(--texto, "Barlow"), sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.grafico .g-fase-nome b {
+  font-weight: 800;
+}
+
+.grafico .g-fase-nome .icone {
+  margin-left: 0.375rem;
+  color: var(--g-ouro);
+}
+
+.grafico .g-vagas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.grafico .g-vaga {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0.5rem;
+  border: 2px solid var(--g-regua);
+  border-radius: 2px;
+  background: var(--g-sup-2);
+  line-height: 1.2;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.grafico .g-vaga--segue {
+  border-color: var(--g-tx2);
+}
+
+.grafico .g-vaga--fora {
+  border-style: dashed;
+  background: transparent;
+}
+
+.grafico .g-vaga--fora .g-vaga-nome {
+  color: var(--g-tx2);
+  font-weight: 500;
+}
+
+.grafico .g-vaga--caminho {
+  border-color: var(--g-ouro);
+  box-shadow: inset 0 0 0 1px var(--g-ouro);
+}
+
+.grafico .g-vaga-nome {
+  overflow-wrap: break-word;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.grafico .g-como {
+  color: var(--g-tx2);
+  font-size: 0.75rem;
+}
+
+.grafico .g-vaga--campeao {
+  grid-column: 1 / -1;
+  padding: 0.875rem 0.75rem;
+  border-color: var(--g-camp-ouro);
+  background: var(--g-camp);
+  color: #FFFFFF;
+  text-align: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.grafico .g-vaga--campeao .g-vaga-nome {
+  font-family: var(--titulo, "Barlow Condensed"), sans-serif;
+  font-size: 1.625rem;
+  font-weight: 800;
+}
+
+.grafico .g-vaga--campeao .g-como {
+  margin-top: 0.25rem;
+  color: var(--g-camp-2);
+  font-size: 0.8125rem;
+}
+
+@media (hover: hover) {
+  .grafico .g-vaga:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* largo: tres colunas com linhas da mesma altura; cada traco liga o mesmo piloto */
+@container (min-width: 40rem) {
+  .grafico .g-chave {
+    --g-vao: 2rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--g-vao);
+  }
+
+  .grafico .g-fase + .g-fase::before {
+    display: none;
+  }
+
+  .grafico .g-fase-nome {
+    min-height: 3.25rem;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .grafico .g-vagas {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 4.25rem;
+  }
+
+  .grafico .g-vaga--campeao {
+    grid-column: auto;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .grafico .g-vaga--campeao .g-vaga-nome {
+    font-size: 1.375rem;
+  }
+
+  .grafico .g-vaga--campeao .g-como {
+    margin-top: 0;
+    font-size: 0.75rem;
+  }
+
+  .grafico .g-fase--quatro .g-vaga::before,
+  .grafico .g-fase--final .g-vaga::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 2px);
+    width: var(--g-vao);
+    height: 2px;
+    margin-top: -1px;
+    background: var(--g-tx2);
+  }
+
+  .grafico .g-fase .g-vaga--caminho::before {
+    height: 4px;
+    margin-top: -2px;
+    background: var(--g-ouro);
+  }
+}
+
+/* ---------- movimento: so com suporte e sem pedido de reducao.
+   Fora disso as barras e trilhas ja aparecem completas. ---------- */
+
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .grafico .g-preenchimento {
+      animation: g-crescer linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    .grafico .g-trilhas {
+      animation: g-revelar linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes g-crescer {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes g-revelar {
+  from { clip-path: inset(-5% 100% -5% 0); }
+  to { clip-path: inset(-5% 0 -5% 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grafico * {
+    transition: none !important;
+  }
+
+  .grafico .g-item:hover .g-posicao,
+  .grafico .g-vaga:hover {
+    transform: none;
+  }
+}
+
+/* alto contraste do sistema: sem isto as barras somem */
+@media (forced-colors: active) {
+  .grafico .g-barra {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .grafico .g-preenchimento,
+  .grafico .g-item .g-preenchimento,
+  .grafico .g-item--lider .g-preenchimento,
+
+  .grafico .g-item--lider,
+  .grafico .g-linha-campeao > * {
+    border: 2px solid CanvasText;
+  }
+
+  .grafico .g-vaga--caminho {
+    border-width: 4px;
+  }
+
+  .grafico .g-fase::before,
+  .grafico .g-vaga::before {
+    forced-color-adjust: none;
+    background: CanvasText !important;
+  }
+
+  .grafico .g-trilha,
+  .grafico .g-trilha.g-caiu {
+    stroke: CanvasText;
+  }
+}
+
+/* ====================================================================
+   r10: gráficos discretos. Barras finas, uma cor de destaque
+   (:root na frente para vencer os ajustes de style.css)
+   ==================================================================== */
+:root .grafico { padding-inline: 0; background: transparent; border: 0; border-top: 1px solid var(--g-regua); }
+:root .grafico figcaption { border-bottom: 0; padding-bottom: 0; }
+:root .grafico figcaption strong { font-size: 1.35rem; font-weight: 700; text-transform: none; }
+:root .grafico .g-item:not(.g-item--lider) .g-posicao { color: var(--g-tx2); background: none; clip-path: none; }
+:root .grafico .g-item .g-posicao { font-size: 1rem; font-weight: 600; transform: none; }
+:root .grafico .g-item--podio { background: transparent; }
+:root .grafico .g-lista > .g-item { border-bottom: 1px solid var(--g-regua); border-radius: 0; }
+:root .grafico .g-item .g-barra { height: .3rem; border-radius: 99px; background-color: var(--g-sup-2); }
+:root .grafico .g-item .g-preenchimento { opacity: .75; border-radius: 99px; background: var(--g-acento); }
+:root .grafico .g-item--podio .g-preenchimento, :root .grafico .g-item--frente .g-preenchimento { opacity: 1; }
+:root .grafico .g-item .g-barra--falta { background-color: var(--g-regua); }
+:root .grafico .g-valor, :root .grafico .g-diferenca { font-size: 1.15rem; font-weight: 700; }
+:root .grafico .g-lista > .g-item--lider { color: var(--g-tx); background: linear-gradient(90deg, rgba(201, 162, 74, .16), transparent); box-shadow: inset 2px 0 0 var(--g-ouro); }
+:root .grafico .g-item--lider .g-posicao { color: var(--g-tx); }
+:root .grafico .g-item--lider .g-detalhe { color: var(--g-tx2); }
+:root .grafico .g-item--lider .g-preenchimento { background: var(--g-ouro); }
+:root .grafico .g-item--lider .g-selo { color: var(--g-tx); background: transparent; }
+:root .grafico .g-item--lider .g-selo .icone { color: var(--g-ouro); }
+:root .grafico--montadoras .g-item .g-barra { height: .55rem; }
+:root .grafico--montadoras .g-item--ford .g-preenchimento { background: var(--g-ford); }
+:root .grafico--montadoras .g-item--honda .g-preenchimento { background: var(--g-honda); }
+:root .grafico--montadoras .g-item--toyota .g-preenchimento { background: var(--g-toyota); }
+:root .grafico--montadoras .g-item--chevrolet .g-preenchimento { background: var(--g-chevrolet); }
+:root .grafico--montadoras .g-valor { font-size: 1.75rem; }
+:root .grafico--comparativo .g-item--s1 .g-preenchimento,
+:root .grafico--comparativo .g-item--s2 .g-preenchimento { background: var(--g-tx2); }
+:root .grafico--comparativo .g-item--s3 .g-preenchimento { background: var(--g-acento); }
+:root .grafico--comparativo .g-lista > .g-item { border-bottom: 0; }
+:root .grafico--comparativo .g-valor { font-size: 1.5rem; }
+:root .grafico .g-trilha { stroke-width: 2px; }
+:root .grafico .g-posicoes .g-linha-campeao > * { color: var(--g-tx); background: rgba(201, 162, 74, .16); }
+:root .grafico .g-linha-campeao .g-detalhe, :root .grafico .g-linha-campeao .g-sem-total { color: var(--g-tx2); }
+:root .grafico .g-vaga { border-width: 1px; }
+:root .grafico .g-vaga--caminho { border-color: var(--g-ouro); }
+:root .grafico .g-vaga--campeao { color: var(--g-tx); background: rgba(201, 162, 74, .16); border: 1px solid var(--g-ouro); }
+:root .grafico .g-vaga--campeao .g-como { color: var(--g-tx2); }
+@media (forced-colors: active) { :root .grafico .g-item .g-preenchimento { background: CanvasText; } }
+
+/* r12: montadora com logotipo no lugar do quadrado de cor */
+.grafico .g-montadora .marca { gap: .35em; }
+.grafico .g-titular .marca { gap: .4em; }
