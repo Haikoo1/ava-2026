@@ -1,0 +1,273 @@
+[
+ {
+  "arquivo": "hero.jpg",
+  "autor": "ContextCreator",
+  "licenca": "CC0 (redimensionada)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Eau_Rouge_at_Spa_Francorchamps.jpg"
+ },
+ {
+  "arquivo": "logos/assetto-corsa.svg",
+  "autor": "Kunos Simulazioni",
+  "licenca": "CC BY-SA 4.0 (adaptado: uma cor, fundo transparente)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Assetto_Corsa_Logo.png"
+ },
+ {
+  "arquivo": "logos/chevrolet.svg",
+  "autor": "Chevrolet",
+  "licenca": "Public domain (adaptado: uma cor, fundo transparente)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Chevrolet_bowtie_2023.svg"
+ },
+  {"arquivo": "logos/dodge.svg", "autor": "Stellantis N.V.", "licenca": "Public domain (adaptado: uma cor, fundo transparente)", "fonte": "https://commons.wikimedia.org/wiki/File:Dodge_2022_logo.svg"},
+ {
+  "arquivo": "logos/ford.svg",
+  "autor": "Ford Motor Company",
+  "licenca": "Public domain (adaptado: uma cor, fundo transparente)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Ford_logo_flat.svg"
+ },
+ {
+  "arquivo": "logos/honda.svg",
+  "autor": "Unknown author Unknown author",
+  "licenca": "Public domain (adaptado: uma cor, fundo transparente)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Honda.svg"
+ },
+ {
+  "arquivo": "logos/nascar.svg",
+  "autor": "National Association for Stock Car Auto Racing, Inc.",
+  "licenca": "Public domain (adaptado: uma cor, fundo transparente)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:NASCAR_logo_2017.svg"
+ },
+ {
+  "arquivo": "logos/toyota.svg",
+  "autor": "Toyota Motor Corporation",
+  "licenca": "Public domain (adaptado: uma cor, fundo transparente)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Toyota_carlogo.svg"
+ },
+ {
+  "arquivo": "pistas/atlanta.svg",
+  "autor": "Stl66dmk",
+  "licenca": "CC BY-SA 4.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Atlanta_Motor_Speedway_2024.svg"
+ },
+ {
+  "arquivo": "pistas/charlotte.svg",
+  "autor": "Stl66dmk",
+  "licenca": "CC BY-SA 4.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Charlotte_Motor_Speedway_2024.svg"
+ },
+ {
+  "arquivo": "pistas/cleveland.svg",
+  "autor": "Will Pittenger",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Cleveland_Street_Course_at_Burke_Lakefront_Airport.svg"
+ },
+ {
+  "arquivo": "pistas/daytona.svg",
+  "autor": "Stl66dmk",
+  "licenca": "CC BY-SA 4.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Daytona_International_Speedway_2024.svg"
+ },
+ {
+  "arquivo": "pistas/donington-park.svg",
+  "autor": "Donington as of 2006.svg : Will Pittenger derivative work: Gpmat",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Donington_Park_short.svg"
+ },
+ {
+  "arquivo": "pistas/dubai.svg",
+  "autor": "Will Pittenger",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Dubai_Autodrome--Grand_Prix_Course.svg"
+ },
+ {
+  "arquivo": "pistas/fuji.svg",
+  "autor": "Will Pittenger",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Fuji.svg"
+ },
+ {
+  "arquivo": "pistas/gateway.svg",
+  "autor": "Stl66dmk",
+  "licenca": "CC BY-SA 4.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:World_Wide_Technology_Raceway_2024.svg"
+ },
+ {
+  "arquivo": "pistas/homestead-miami.svg",
+  "autor": "Will Pittenger",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Homestead-Miami_Speedway_track_map--Speedway.svg"
+ },
+ {
+  "arquivo": "pistas/indianapolis.svg",
+  "autor": "Will Pittenger",
+  "licenca": "Public domain (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_-_Speedway.svg"
+ },
+ {
+  "arquivo": "pistas/jacarepagua.svg",
+  "autor": "Canukki ; Will Pittenger",
+  "licenca": "Public domain (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Jacarepagu%C3%A1-oval.svg"
+ },
+ {
+  "arquivo": "pistas/kansas.svg",
+  "autor": "Stl66dmk",
+  "licenca": "CC BY-SA 4.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Kansas_Speedway_2024.svg"
+ },
+ {
+  "arquivo": "pistas/kyalami.svg",
+  "autor": "Will Pittenger",
+  "licenca": "Public domain (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Kyalami.svg"
+ },
+ {
+  "arquivo": "pistas/laguna-seca.svg",
+  "autor": "Will Pittenger",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Laguna_Seca.svg"
+ },
+ {
+  "arquivo": "pistas/las-vegas.svg",
+  "autor": "Stl66dmk",
+  "licenca": "CC BY-SA 4.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Las_Vegas_Motor_Speedway_2024.svg"
+ },
+ {
+  "arquivo": "pistas/lausitzring.svg",
+  "autor": "Odysseus1479",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:EuroSpeedway_Lausitz_tri-oval_diagram.svg"
+ },
+ {
+  "arquivo": "pistas/long-beach.svg",
+  "autor": "Long_Beach.gif : Original uploader was WikiPino at nl.wikipedia derivative work: Malyszkz ( talk )",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Long_Beach_circuit_Champ_Car_era.svg"
+ },
+ {
+  "arquivo": "pistas/mid-ohio.svg",
+  "autor": "Will Pittenger",
+  "licenca": "Public domain (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Mid-Ohio.svg"
+ },
+ {
+  "arquivo": "pistas/misano.svg",
+  "autor": "Will Pittenger",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Misano_World_Circuit.svg"
+ },
+ {
+  "arquivo": "pistas/new-hampshire.svg",
+  "autor": "Stl66dmk",
+  "licenca": "CC BY-SA 4.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:New_Hampshire_Motor_Speedway_2024.svg"
+ },
+ {
+  "arquivo": "pistas/nurburgring.svg",
+  "autor": "Pitlane02",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Circuit_N%C3%BCrburgring-2002-Sprint.svg"
+ },
+ {
+  "arquivo": "pistas/okayama.svg",
+  "autor": "autor não informado",
+  "licenca": "Public domain (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Circuit_TI_(Aida).png"
+ },
+ {
+  "arquivo": "pistas/pocono.svg",
+  "autor": "Stl66dmk",
+  "licenca": "CC BY-SA 4.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Pocono_Raceway_2024.svg"
+ },
+ {
+  "arquivo": "pistas/portland.svg",
+  "autor": "Readro",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Portland_international_raceway.svg"
+ },
+ {
+  "arquivo": "pistas/road-america.svg",
+  "autor": "Will Pittenger",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Road_America.svg"
+ },
+ {
+  "arquivo": "pistas/road-atlanta.svg",
+  "autor": "Will Pittenger",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Road_Atlanta_track_map.svg"
+ },
+ {
+  "arquivo": "pistas/rockingham.svg",
+  "autor": "User:Readro",
+  "licenca": "CC BY 2.5 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Rockingham_Motor_Speedway_Oval.svg"
+ },
+ {
+  "arquivo": "pistas/silverstone.svg",
+  "autor": "AlexJ",
+  "licenca": "CC0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Circuit_Silverstone_2011.svg"
+ },
+ {
+  "arquivo": "pistas/sonoma.svg",
+  "autor": "Stl66dmk",
+  "licenca": "CC BY-SA 4.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Sonoma_Raceway_NASCAR_Circuit_2024.svg"
+ },
+ {
+  "arquivo": "pistas/st-petersburg.svg",
+  "autor": "Will Pittenger",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:St._Petersburg_street_%26_airport_racing_circuit.svg"
+ },
+ {
+  "arquivo": "pistas/surfers-paradise.svg",
+  "autor": "Will Pittenger",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Surfers_Paradise_Street_Circuit.svg"
+ },
+ {
+  "arquivo": "pistas/suzuka.svg",
+  "autor": "Ocdp",
+  "licenca": "CC0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Suzuka_Circuit_2013_001.svg"
+ },
+ {
+  "arquivo": "pistas/talladega.svg",
+  "autor": "Sn1per",
+  "licenca": "Public domain (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Talladega_Superspeedway.svg"
+ },
+ {
+  "arquivo": "pistas/texas.svg",
+  "autor": "Lestatdelc at English Wikipedia",
+  "licenca": "CC0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:TexasMotorSpeedway.svg"
+ },
+ {
+  "arquivo": "pistas/toronto.svg",
+  "autor": "Will Pittenger",
+  "licenca": "CC BY-SA 3.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Toronto,_Ontario_street_circuit_track_map.svg"
+ },
+ {
+  "arquivo": "pistas/watkins-glen.svg",
+  "autor": "Stl66dmk",
+  "licenca": "CC BY-SA 4.0 (adaptado: somente o traçado, em outra cor e espessura)",
+  "fonte": "https://commons.wikimedia.org/wiki/File:Watkins_Glen_International_Short_Circuit_2024.svg"
+ },
+ {
+  "arquivo": "carro-s4.webp",
+  "autor": "a confirmar",
+  "licenca": "a confirmar",
+  "fonte": "imagem enviada pela organização"
+ },
+ {
+  "arquivo": "logos/rfactor.svg",
+  "autor": "a confirmar",
+  "licenca": "a confirmar (adaptado: recorte, uma cor, fundo transparente)",
+  "fonte": "arquivo enviado pela organização"
+ }
+]
