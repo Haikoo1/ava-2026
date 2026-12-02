@@ -76,9 +76,8 @@ S3_NOTA_MONTADORAS = ("A VAV Motorsports substituiu a RickWare Racing no meio da
 
 S4_SIMULADOR = "Assetto Corsa"
 S4_CARRO = "RSS Formula Supreme 25"
+S4_LARGADA = "2026-12-12"
 # Data e hora da largada, com fuso. Exemplo de formato: "AAAA-MM-DDTHH:MM:SS-04:00" (Campo Grande).
-# A confirmar. Enquanto for None, a Inicial mostra "data a anunciar" no lugar do contador.
-S4_LARGADA = None
 S4_CALENDARIO = [
     ("PS", "Donington Park", "National"), ("R1", "Suzuka", "GP"),
     ("R2", "Kyalami", "Summer"), ("R3", "Fuji", "Layout atual"),

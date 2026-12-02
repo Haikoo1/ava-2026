@@ -1,155 +1,260 @@
 <!doctype html>
 <html lang="pt-br">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A história da BRL em quatro temporadas, do rFactor 1 ao Assetto Corsa, e por que a liga fez um site.">
-  <title>Sobre | BRL</title>
-  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <meta name="color-scheme" content="light dark">
-  <link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/normalize.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/charts.css">
-  <script src="js/main.js" defer></script>
-</head>
-<body>
-<svg class="marca-sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs><g id="lg-assetto-corsa"><mask id="m-img-29" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="894" height="280"><image href="data:image/png;base64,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" width="894" height="280"/></mask><rect width="894" height="280" fill="currentColor" mask="url(#m-img-29)"/></g><g id="lg-rfactor"><mask id="m-img-30" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="282" height="284"><image width="282" height="284" href="data:image/png;base64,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"/></mask><rect width="282" height="284" fill="currentColor" mask="url(#m-img-30)"/></g></defs></svg>
-<a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="topo">
-  <div class="container barra">
-    <a class="logo" href="index.html" aria-label="BRL, página inicial">BRL</a>
-    <button type="button" class="nav-botao" popovertarget="menu-principal">Menu <i aria-hidden="true"></i></button>
-    <nav class="nav" id="menu-principal" aria-label="Navegação principal" popover>
-      <ul class="menu">
-        <li><a href="pilotos.html">Pilotos</a></li>
-        <li><a href="campeonato.html">Campeonato</a></li>
-        <li><a href="downloads.html">Downloads</a></li>
-        <li><a href="sobre.html" aria-current="page">Sobre<span class="aba-marca" aria-hidden="true"></span></a></li>
-        <li><a href="contato.html">Contato</a></li>
-      </ul>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A história da BRL em quatro temporadas, do rFactor 1 ao Assetto Corsa, e por que a liga fez um site.">
+    <title>Sobre | BRL</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/charts.css">
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo">
+      <div class="container barra">
+        <a class="logo" href="index.html" aria-label="BRL, página inicial">BRL</a>
+        <button type="button" class="nav-botao" popovertarget="menu-principal">Menu
+          <i aria-hidden="true"></i></button>
+        <nav class="nav" id="menu-principal" aria-label="Navegação principal" popover>
+          <ul class="menu">
+            <li><a href="pilotos.html">Pilotos</a></li>
+            <li><a href="campeonato.html">Campeonato</a></li>
+            <li><a href="downloads.html">Downloads</a></li>
+            <li><a href="sobre.html" aria-current="page">Sobre<span class="aba-marca" aria-hidden="true"></span></a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo" tabindex="-1">
+      <section class="cabecalho-pagina cabecalho-pagina--pista">
+        <div class="container">
+          <h1>Sobre a BRL</h1>
+          <p>Do rFactor 1 ao Assetto Corsa, conheça a liga que coloca só pilotos de verdade na disputa virtual.</p>
+          <figure class="cabecalho-tracado"><img src="img/pistas/kyalami.svg" alt="" width="1408" height="916" loading="lazy" decoding="async"><figcaption><b>Kyalami</b>
+              R2 da temporada 4</figcaption></figure>
+        </div>
+      </section>
+      <section class="faixa">
+        <div class="container">
+          <div class="duas-colunas">
+            <div>
+              <h2>Aqui, a disputa é entre pessoas</h2>
+              <p>O grid da BRL é formado apenas por pilotos humanos, em servidor online. Provas, regras e
+                punições ficam a cargo da staff.</p>
+              <p>Estrutura de servidor e variedade de mods motivaram a mudança do rFactor 1 para o Assetto
+                Corsa.</p>
+              <ul class="marcas"><li><span class="marca marca--rfactor"><img src="img/logos/rfactor.svg" alt="" width="282" height="284"><span class="marca-nome">rFactor
+                      1</span></span></li><li><span class="marca marca--assetto-corsa"><img src="img/logos/assetto-corsa.svg" alt="" width="362" height="280"><span class="marca-nome">Assetto
+                      Corsa</span></span></li></ul>
+            </div>
+            <div>
+              <h2>Tudo em um só lugar</h2>
+              <p>O site junta regras, calendário, pilotos e o histórico de campeões, que antes circulavam em
+                mensagens.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="faixa">
+        <div class="container">
+          <div class="faixa-cabeca">
+            <h2>A trajetória da liga</h2>
+          </div>
+          <ol class="linha-tempo">
+            <li class="tema-s1">
+              <h3>Temporada 1: NASCAR Cup Series</h3>
+              <p><span class="selo selo--encerrada">Encerrada</span>
+                A estreia no rFactor 1 teve 13 corridas. Com a vitória em Homestead-Miami, Davi Emanuel
+                conquistou o campeonato. LKT-RBL Racing e Ford completaram a lista de campeões.</p>
+            </li>
+            <li class="tema-s2">
+              <h3>Temporada 2: Viper Festival of Speed</h3>
+              <p><span class="selo selo--encerrada">Encerrada</span>
+                Foram 10 etapas a bordo dos Vipers. Isac Nilton e Mendonca Racing (MRT) saíram campeões.</p>
+            </li>
+            <li class="tema-s3">
+              <h3>Temporada 3: ChampCar</h3>
+              <p><span class="selo selo--encerrada">Encerrada</span>
+                Em 13 etapas e com 24 pilotos na tabela, Victor Salles saiu campeão, depois do 11º lugar na
+                estreia da liga.</p>
+            </li>
+            <li class="tema-s4">
+              <h3>Temporada 4: Assetto Corsa</h3>
+              <p><span class="selo selo--breve">Em breve</span>
+                O RSS Formula Supreme 25 lidera a mudança para o novo simulador, em um calendário de 10 etapas.</p>
+            </li>
+          </ol>
+          <div class="acoes">
+            <a href="campeonato.html" class="botao contorno">Ver o campeonato</a>
+            <a href="contato.html" class="botao contorno">Como entrar na liga</a>
+          </div>
+        </div>
+      </section>
+      <section class="faixa">
+        <div class="container">
+          <div class="faixa-cabeca">
+            <h2>Um projeto de curso</h2><p>Este site é um Trabalho de Conclusão de Curso do Técnico em
+              Informática para Internet do CEPEF (Centro de Educação Profissional Ezequiel Ferreira Lima), em
+              Campo Grande - MS, 2026. As páginas usam HTML, CSS, normalize.css e JavaScript, sem bibliotecas
+              de script, e se adaptam ao celular e ao computador.</p>
+          </div>
+        </div>
+      </section>
+      <section class="creditos">
+        <div class="container">
+          <h2>Créditos das imagens</h2>
+          <ul>
+            <li>logos/assetto-corsa.svg: Kunos Simulazioni,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>
+              (adaptado: uma cor, fundo transparente).
+              <a href="https://commons.wikimedia.org/wiki/File:Assetto_Corsa_Logo.png">Fonte</a></li>
+            <li>pistas/atlanta.svg: Stl66dmk,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Atlanta_Motor_Speedway_2024.svg">Fonte</a></li>
+            <li>pistas/charlotte.svg: Stl66dmk,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Charlotte_Motor_Speedway_2024.svg">Fonte</a></li>
+            <li>pistas/cleveland.svg: Will Pittenger,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Cleveland_Street_Course_at_Burke_Lakefront_Airport.svg">Fonte</a></li>
+            <li>pistas/daytona.svg: Stl66dmk,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Daytona_International_Speedway_2024.svg">Fonte</a></li>
+            <li>pistas/donington-park.svg: Donington as of 2006.svg : Will Pittenger derivative work: Gpmat,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Donington_Park_short.svg">Fonte</a></li>
+            <li>pistas/dubai.svg: Will Pittenger,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Dubai_Autodrome--Grand_Prix_Course.svg">Fonte</a></li>
+            <li>pistas/fuji.svg: Will Pittenger,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Fuji.svg">Fonte</a></li>
+            <li>pistas/gateway.svg: Stl66dmk,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:World_Wide_Technology_Raceway_2024.svg">Fonte</a></li>
+            <li>pistas/homestead-miami.svg: Will Pittenger,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Homestead-Miami_Speedway_track_map--Speedway.svg">Fonte</a></li>
+            <li>pistas/kansas.svg: Stl66dmk,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Kansas_Speedway_2024.svg">Fonte</a></li>
+            <li>pistas/laguna-seca.svg: Will Pittenger,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Laguna_Seca.svg">Fonte</a></li>
+            <li>pistas/las-vegas.svg: Stl66dmk,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Las_Vegas_Motor_Speedway_2024.svg">Fonte</a></li>
+            <li>pistas/lausitzring.svg: Odysseus1479,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:EuroSpeedway_Lausitz_tri-oval_diagram.svg">Fonte</a></li>
+            <li>pistas/long-beach.svg: Long_Beach.gif : Original uploader was WikiPino at nl.wikipedia
+              derivative work: Malyszkz ( talk ),
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Long_Beach_circuit_Champ_Car_era.svg">Fonte</a></li>
+            <li>pistas/misano.svg: Will Pittenger,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Misano_World_Circuit.svg">Fonte</a></li>
+            <li>pistas/new-hampshire.svg: Stl66dmk,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:New_Hampshire_Motor_Speedway_2024.svg">Fonte</a></li>
+            <li>pistas/nurburgring.svg: Pitlane02,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Circuit_N%C3%BCrburgring-2002-Sprint.svg">Fonte</a></li>
+            <li>pistas/pocono.svg: Stl66dmk,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Pocono_Raceway_2024.svg">Fonte</a></li>
+            <li>pistas/portland.svg: Readro,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Portland_international_raceway.svg">Fonte</a></li>
+            <li>pistas/road-america.svg: Will Pittenger,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Road_America.svg">Fonte</a></li>
+            <li>pistas/road-atlanta.svg: Will Pittenger,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Road_Atlanta_track_map.svg">Fonte</a></li>
+            <li>pistas/rockingham.svg: User:Readro,
+              <a href="https://creativecommons.org/licenses/by/2.5/" rel="license">CC BY 2.5</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Rockingham_Motor_Speedway_Oval.svg">Fonte</a></li>
+            <li>pistas/sonoma.svg: Stl66dmk,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Sonoma_Raceway_NASCAR_Circuit_2024.svg">Fonte</a></li>
+            <li>pistas/st-petersburg.svg: Will Pittenger,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:St._Petersburg_street_%26_airport_racing_circuit.svg">Fonte</a></li>
+            <li>pistas/surfers-paradise.svg: Will Pittenger,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Surfers_Paradise_Street_Circuit.svg">Fonte</a></li>
+            <li>pistas/toronto.svg: Will Pittenger,
+              <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Toronto,_Ontario_street_circuit_track_map.svg">Fonte</a></li>
+            <li>pistas/watkins-glen.svg: Stl66dmk,
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>
+              (adaptado: somente o traçado, em outra cor e espessura).
+              <a href="https://commons.wikimedia.org/wiki/File:Watkins_Glen_International_Short_Circuit_2024.svg">Fonte</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <nav class="paginacao" aria-label="Página anterior e próxima">
+      <a class="paginacao-proxima" href="contato.html" rel="next">
+        <span class="pag-texto"><span class="pag-rotulo">Próxima página</span>
+          <strong>Contato</strong>
+          <em>Como entrar na liga</em></span>
+        <span class="pag-pista" aria-hidden="true"><img src="img/pistas/donington-park.svg" alt="" width="1413" height="900" loading="lazy" decoding="async"></span>
+        <span class="pag-setas" aria-hidden="true"><i></i><i></i><i></i></span>
+      </a>
+      <a class="paginacao-anterior" href="downloads.html" rel="prev"><span>Voltar para</span>
+        <strong>Downloads</strong></a>
     </nav>
-  </div>
-</header>
-<main id="conteudo" tabindex="-1">
-<section class="cabecalho-pagina cabecalho-pagina--pista">
-  <div class="container">
-    <h1>Sobre a BRL</h1>
-    <p>Do rFactor 1 ao Assetto Corsa, conheça a liga que coloca só pilotos de verdade na disputa virtual.</p>
-    <figure class="cabecalho-tracado"><svg viewBox="-39.8 -40.1 1408.5 915.5" style="aspect-ratio:1408.5/915.5" aria-hidden="true" focusable="false"><path d="M 2158.24,1284.7558 C 2212.0416,1224.8641 2259.7355,1169.1501 2309.8791,1115.7695 C 2333.5635,1090.5562 2356.9732,1085.8584 2427.4218,1056.8485 C 2454.303,1045.7792 2474.5447,1019.6828 2480.0619,1008.0967 C 2486.5084,994.55908 2490.1193,985.0034 2490.8291,969.81309 C 2494.1071,899.66281 2496.3215,827.77355 2490.8291,758.05673 C 2489.875,745.94557 2488.0318,730.69759 2478.8655,723.36218 C 2453.5268,703.08474 2427.0877,683.20168 2397.5128,669.22673 C 2390.798,666.0538 2372.8056,668.28822 2366.7064,676.704 C 2271.9612,807.43503 2185.9094,929.58094 2086.4582,1057.4467 C 2077.0403,1069.5555 2054.7102,1085.22 2040.6973,1090.3467 C 2022.0095,1097.1837 2002.2277,1102.3369 1982.3745,1100.2167 C 1961.1525,1097.9503 1937.6521,1090.8171 1920.1636,1078.6822 C 1898.5709,1063.6995 1882.9154,1037.3155 1867.2245,1016.4713 C 1836.2288,975.29551 1815.5492,935.38737 1781.0864,899.82582 C 1763.7144,881.89998 1727.0704,885.39826 1711.3981,907.60219 C 1664.3188,974.30258 1636.91,1008.9252 1584.8827,1081.9722 C 1570.9957,1101.4698 1569.416,1138.0609 1575.0127,1153.4549 C 1581.4306,1171.1076 1594.5781,1187.3347 1598.3418,1204.8985 C 1601.7563,1220.8329 1600.1379,1238.9401 1593.5564,1254.5476 C 1586.1803,1272.0395 1576.8265,1293.6259 1560.0582,1302.4022 C 1506.9322,1330.2079 1455.8139,1348.7229 1398.5491,1366.4076 C 1374.4611,1373.8465 1326.1972,1372.6151 1301.6436,1378.9695 C 1258.2693,1390.1945 1233.6941,1398.8824 1193.9709,1411.5704 C 1186.3714,1413.9977 1176.753,1433.501 1177.5209,1441.1804 C 1178.3481,1449.4525 1188.2474,1462.6464 1195.1672,1467.7994 C 1206.9905,1476.604 1221.0858,1482.8252 1235.8436,1487.5395 C 1249.7985,1491.9973 1268.2596,1494.7354 1295.9609,1482.4549 C 1398.6729,1436.9206 1463.5552,1407.8184 1569.9282,1358.6313 C 1594.3734,1347.3278 1641.7822,1299.2345 1648.8882,1254.2485 C 1658.8434,1191.225 1665.6759,1145.2748 1671.32,1082.2713 C 1672.623,1067.7258 1685.0104,1061.2874 1694.0509,1058.344 C 1702.1582,1055.7044 1715.0798,1059.4403 1722.7636,1065.5222 C 1793.519,1121.527 1869.3289,1171.1876 1936.3145,1221.6476 C 1942.127,1226.0262 1941.2703,1237.1647 1935.1182,1243.1822 C 1930.2219,1247.9715 1918.7294,1253.6667 1917.7709,1259.034 C 1916.7354,1264.8327 1927.4919,1284.6911 1928.5382,1292.2331 C 1937.0628,1353.6814 1941.0171,1401.2979 1944.39,1460.9204 C 1944.9002,1469.9389 1954.6747,1478.8974 1962.6346,1480.0622 C 1971.025,1481.2901 1984.748,1478.525 1991.0482,1471.0894 C 2043.1611,1409.5854 2101.9586,1347.408 2158.24,1284.7558 z" transform="translate(-1171.4777,-661.84933)" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><figcaption><b>Kyalami</b> R2 da temporada 4</figcaption></figure>
-  </div>
-</section>
-<section class="faixa">
-  <div class="container">
-    <div class="duas-colunas">
-      <div>
-        <h2>Aqui, a disputa é entre pessoas</h2>
-        <p>O grid da BRL é formado apenas por pilotos humanos, em servidor online. Provas, regras e punições ficam a cargo da staff.</p>
-        <p>Estrutura de servidor e variedade de mods motivaram a mudança do rFactor 1 para o Assetto Corsa.</p>
-        <ul class="marcas"><li><span class="marca marca--rfactor"><svg viewBox="0 0 282 284" style="aspect-ratio:282/284" aria-hidden="true" focusable="false"><use href="#lg-rfactor"/></svg><span class="marca-nome">rFactor 1</span></span></li><li><span class="marca marca--assetto-corsa"><svg viewBox="0 0 362 280" style="aspect-ratio:362/280" aria-hidden="true" focusable="false"><use href="#lg-assetto-corsa"/></svg><span class="marca-nome">Assetto Corsa</span></span></li></ul>
+    <footer class="rodape">
+      <div class="container rodape-grade">
+        <p><strong>BRL</strong>
+          Liga de automobilismo virtual em servidor online, só com pilotos humanos.</p>
+        <ul class="rodape-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="pilotos.html">Pilotos</a></li>
+          <li><a href="campeonato.html">Campeonato</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+        <p>Trabalho de Conclusão de Curso do Técnico em Informática para Internet, CEPEF, Campo Grande - MS,
+          2026.</p>
+        <p>Marcas e logotipos pertencem aos seus donos. A BRL não é afiliada a eles.</p>
       </div>
-      <div>
-        <h2>Tudo em um só lugar</h2>
-        <p>O site junta regras, calendário, pilotos e o histórico de campeões, que antes circulavam em mensagens.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="faixa">
-  <div class="container">
-    <div class="faixa-cabeca">
-      <h2>A trajetória da liga</h2>
-    </div>
-    <ol class="linha-tempo">
-      <li class="tema-s1">
-        <h3>Temporada 1: NASCAR Cup Series</h3>
-        <p><span class="selo selo--encerrada">Encerrada</span> A estreia no rFactor 1 teve 13 corridas. Com a vitória em Homestead-Miami, Davi Emanuel conquistou o campeonato. LKT-RBL Racing e Ford completaram a lista de campeões.</p>
-      </li>
-      <li class="tema-s2">
-        <h3>Temporada 2: Viper Festival of Speed</h3>
-        <p><span class="selo selo--encerrada">Encerrada</span> Foram 10 etapas a bordo dos Vipers. Isac Nilton e Mendonca Racing (MRT) saíram campeões.</p>
-      </li>
-      <li class="tema-s3">
-        <h3>Temporada 3: ChampCar</h3>
-        <p><span class="selo selo--encerrada">Encerrada</span> Em 13 etapas e com 24 pilotos na tabela, Victor Salles saiu campeão, depois do 11º lugar na estreia da liga.</p>
-      </li>
-      <li class="tema-s4">
-        <h3>Temporada 4: Assetto Corsa</h3>
-        <p><span class="selo selo--breve">Em breve</span> O RSS Formula Supreme 25 lidera a mudança para o novo simulador, em um calendário de 10 etapas.</p>
-      </li>
-    </ol>
-    <div class="acoes">
-      <a href="campeonato.html" class="botao contorno">Ver o campeonato</a>
-      <a href="contato.html" class="botao contorno">Como entrar na liga</a>
-    </div>
-  </div>
-</section>
-<section class="faixa">
-  <div class="container">
-    <div class="faixa-cabeca">
-      <h2>Um projeto de curso</h2><p>Este site é um Trabalho de Conclusão de Curso do Técnico em Informática para Internet do CEPEF (Centro de Educação Profissional Ezequiel Ferreira Lima), em Campo Grande - MS, 2026. As páginas usam HTML, CSS, normalize.css e JavaScript, sem bibliotecas de script, e se adaptam ao celular e ao computador.</p>
-    </div>
-  </div>
-</section>
-<section class="creditos">
-  <div class="container">
-    <h2>Créditos das imagens</h2>
-    <ul>
-      <li>logos/assetto-corsa.svg: Kunos Simulazioni, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> (adaptado: uma cor, fundo transparente). <a href="https://commons.wikimedia.org/wiki/File:Assetto_Corsa_Logo.png">Fonte</a></li>
-      <li>pistas/atlanta.svg: Stl66dmk, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Atlanta_Motor_Speedway_2024.svg">Fonte</a></li>
-      <li>pistas/charlotte.svg: Stl66dmk, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Charlotte_Motor_Speedway_2024.svg">Fonte</a></li>
-      <li>pistas/cleveland.svg: Will Pittenger, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Cleveland_Street_Course_at_Burke_Lakefront_Airport.svg">Fonte</a></li>
-      <li>pistas/daytona.svg: Stl66dmk, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Daytona_International_Speedway_2024.svg">Fonte</a></li>
-      <li>pistas/donington-park.svg: Donington as of 2006.svg : Will Pittenger derivative work: Gpmat, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Donington_Park_short.svg">Fonte</a></li>
-      <li>pistas/dubai.svg: Will Pittenger, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Dubai_Autodrome--Grand_Prix_Course.svg">Fonte</a></li>
-      <li>pistas/fuji.svg: Will Pittenger, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Fuji.svg">Fonte</a></li>
-      <li>pistas/gateway.svg: Stl66dmk, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:World_Wide_Technology_Raceway_2024.svg">Fonte</a></li>
-      <li>pistas/homestead-miami.svg: Will Pittenger, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Homestead-Miami_Speedway_track_map--Speedway.svg">Fonte</a></li>
-      <li>pistas/kansas.svg: Stl66dmk, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Kansas_Speedway_2024.svg">Fonte</a></li>
-      <li>pistas/laguna-seca.svg: Will Pittenger, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Laguna_Seca.svg">Fonte</a></li>
-      <li>pistas/las-vegas.svg: Stl66dmk, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Las_Vegas_Motor_Speedway_2024.svg">Fonte</a></li>
-      <li>pistas/lausitzring.svg: Odysseus1479, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:EuroSpeedway_Lausitz_tri-oval_diagram.svg">Fonte</a></li>
-      <li>pistas/long-beach.svg: Long_Beach.gif : Original uploader was WikiPino at nl.wikipedia derivative work: Malyszkz ( talk ), <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Long_Beach_circuit_Champ_Car_era.svg">Fonte</a></li>
-      <li>pistas/misano.svg: Will Pittenger, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Misano_World_Circuit.svg">Fonte</a></li>
-      <li>pistas/new-hampshire.svg: Stl66dmk, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:New_Hampshire_Motor_Speedway_2024.svg">Fonte</a></li>
-      <li>pistas/nurburgring.svg: Pitlane02, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Circuit_N%C3%BCrburgring-2002-Sprint.svg">Fonte</a></li>
-      <li>pistas/pocono.svg: Stl66dmk, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Pocono_Raceway_2024.svg">Fonte</a></li>
-      <li>pistas/portland.svg: Readro, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Portland_international_raceway.svg">Fonte</a></li>
-      <li>pistas/road-america.svg: Will Pittenger, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Road_America.svg">Fonte</a></li>
-      <li>pistas/road-atlanta.svg: Will Pittenger, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Road_Atlanta_track_map.svg">Fonte</a></li>
-      <li>pistas/rockingham.svg: User:Readro, <a href="https://creativecommons.org/licenses/by/2.5/" rel="license">CC BY 2.5</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Rockingham_Motor_Speedway_Oval.svg">Fonte</a></li>
-      <li>pistas/sonoma.svg: Stl66dmk, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Sonoma_Raceway_NASCAR_Circuit_2024.svg">Fonte</a></li>
-      <li>pistas/st-petersburg.svg: Will Pittenger, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:St._Petersburg_street_%26_airport_racing_circuit.svg">Fonte</a></li>
-      <li>pistas/surfers-paradise.svg: Will Pittenger, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Surfers_Paradise_Street_Circuit.svg">Fonte</a></li>
-      <li>pistas/toronto.svg: Will Pittenger, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Toronto,_Ontario_street_circuit_track_map.svg">Fonte</a></li>
-      <li>pistas/watkins-glen.svg: Stl66dmk, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a> (adaptado: somente o traçado, em outra cor e espessura). <a href="https://commons.wikimedia.org/wiki/File:Watkins_Glen_International_Short_Circuit_2024.svg">Fonte</a></li>
-    </ul>
-  </div>
-</section>
-</main>
-<nav class="paginacao" aria-label="Página anterior e próxima">
-  <a class="paginacao-proxima" href="contato.html" rel="next">
-    <span class="pag-texto"><span class="pag-rotulo">Próxima página</span> <strong>Contato</strong> <em>Como entrar na liga</em></span>
-    <span class="pag-pista" aria-hidden="true"><svg viewBox="-37.7 -37.7 1413.3 899.9" style="aspect-ratio:1413.3/899.9" aria-hidden="true" focusable="false"><path d="M 619.3015 603.5634 C 611.8467 600.2818 602.241 599.9792 590.7513 604.656 531.2678 628.8681 467.5895 655.431 401.7259 683.616 298.4227 727.8226 196.0305 771.2103 96.0548 810.4306 71.9569 819.8842 49.6805 816.6115 33.2456 804.4488 23.8513 797.4965 9.5067 780.9864 8.7202 761.9779 7.0577 721.7961 15.136 685.2979 21.8802 645.3324 25.9033 621.4918 33.9271 597.5167 44.6111 575.9433 54.6641 555.644 67.9461 535.4963 84.0911 519.7142 103.4385 500.8018 126.8377 484.163 151.0877 471.8597 181.0728 456.6466 215.9245 450.9388 246.7968 437.1651 267.7669 427.8091 289.189 416.1979 304.8204 400.0779 327.4726 376.7179 341.7588 345.4984 361.6477 318.7251 383.2329 289.6681 403.1619 262.8129 429.2423 239.7651 437.4577 232.505 447.9961 226.1512 470.5168 230.1942 526.4741 240.2396 576.6681 254.874 633.2222 264.8887 653.2352 268.4327 675.4029 268.483 694.2368 262.496 735.6198 249.3412 779.266 231.0855 818.6585 209.856 845.8636 195.1946 869.7986 179.1189 894.0295 160.8051 904.0946 153.1977 910.3347 140.7892 916.7604 129.6996 935.0595 98.1188 945.5153 65.8733 967.0077 37.5796 977.0195 24.3994 996.4795 12.4169 1011.8711 9.4651 1025.5908 6.8339 1041.7596 9.7668 1055.5384 16.0451 1140.659 54.8299 1221.0064 93.3361 1303.1856 137.476 1312.3288 142.387 1325.2938 158.4972 1327.113 167.9832 1330.8768 187.6087 1329.6746 207.1224 1324.7202 227.8014 1320.5024 245.4061 1314.6497 265.5162 1301.9893 278.0487 1275.1697 304.5974 1240.6313 326.7885 1206.2802 345.0451 1053.1364 426.4367 896.2528 506.4464 751.064 589.1033L747.4001 591.3464C712.4314 611.9588 690.3014 622.633 674.5715 631.649 660.9987 639.4286 645.3805 633.1574 640.3256 624.0969 635.6122 615.6487 627.8885 607.4724 619.7632 603.7587 z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>
-    <span class="pag-setas" aria-hidden="true"><i></i><i></i><i></i></span>
-  </a>
-  <a class="paginacao-anterior" href="downloads.html" rel="prev"><span>Voltar para</span> <strong>Downloads</strong></a>
-</nav>
-<footer class="rodape">
-  <div class="container rodape-grade">
-    <p><strong>BRL</strong> Liga de automobilismo virtual em servidor online, só com pilotos humanos.</p>
-    <ul class="rodape-links">
-      <li><a href="index.html">Início</a></li>
-      <li><a href="pilotos.html">Pilotos</a></li>
-      <li><a href="campeonato.html">Campeonato</a></li>
-      <li><a href="downloads.html">Downloads</a></li>
-      <li><a href="sobre.html">Sobre</a></li>
-      <li><a href="contato.html">Contato</a></li>
-    </ul>
-    <p>Trabalho de Conclusão de Curso do Técnico em Informática para Internet, CEPEF, Campo Grande - MS, 2026.</p>
-    <p>Marcas e logotipos pertencem aos seus donos. A BRL não é afiliada a eles.</p>
-  </div>
-</footer>
-</body>
+    </footer>
+  </body>
 </html>

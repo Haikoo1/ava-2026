@@ -4,7 +4,6 @@
 As imagens vem de <pasta_saida>/img. Logo ausente vira o nome em texto; tracado de
 pista ausente deixa o espaco vazio; sem carro-s4.webp, a contagem sai sem a foto.
 """
-import datetime
 import json
 import math
 import pathlib
@@ -16,7 +15,7 @@ from html import escape
 import charts
 import data
 from icons import icone
-from logos import marca as logo, sprite, svg_embutido
+from logos import marca as logo
 
 MENU_ESQ = [("pilotos.html", "Pilotos"), ("campeonato.html", "Campeonato"), ("downloads.html", "Downloads")]
 MENU_DIR = [("sobre.html", "Sobre"), ("contato.html", "Contato")]
@@ -62,7 +61,10 @@ def slug(texto):
 
 
 def desenho_pista(local):
-    return svg_embutido(IMG / "pistas" / (slug(local) + ".svg"))
+    nome = slug(local) + ".svg"
+    caixa = re.search(r'viewBox="([^"]+)"', (IMG / "pistas" / nome).read_text(encoding="utf-8")).group(1)
+    largura, altura = (round(float(v)) for v in caixa.split()[2:])
+    return '<img src="img/pistas/{}" alt="" width="{}" height="{}" loading="lazy" decoding="async">'.format(nome, largura, altura)
 
 
 def tem_arquivo_mapa(local):
@@ -218,9 +220,69 @@ def paginacao(fname):
 </nav>"""
 
 
+VAZIOS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+BRUTOS = {"script", "style", "pre", "textarea"}
+LARGURA = 110
+TOKEN = re.compile(r"<!--.*?-->|<(?:[^>\"']|\"[^\"]*\"|'[^']*')*>|[^<]+", re.S)
+
+
+def indentar(html):
+    """Uma linha por trecho separado por espaco, recuado pela profundidade da tag.
+    So troca espacos por quebra de linha: o navegador mostra a pagina igual."""
+    linhas, atual, nivel, bruto = [], "", 0, None
+    inicio = 0
+
+    def quebrar():
+        nonlocal atual
+        if atual:
+            linhas.append("  " * inicio + atual)
+            atual = ""
+
+    for token in TOKEN.findall(html):
+        if bruto:
+            atual += token
+            if re.match(r"</{}\b".format(bruto), token, re.I):
+                bruto = None
+                nivel -= 1
+            continue
+        if not token.startswith("<"):
+            if token[0].isspace():
+                quebrar()
+            palavras = token.split()
+            for palavra in palavras:
+                if not atual:
+                    inicio = nivel
+                elif atual.endswith(">"):
+                    atual += palavra
+                    continue
+                elif len(atual) + len(palavra) > LARGURA - 2 * inicio:
+                    quebrar()
+                    inicio = nivel
+                else:
+                    atual += " "
+                atual += palavra
+            if token[-1].isspace():
+                quebrar()
+            continue
+        nome = re.match(r"</?([a-zA-Z0-9-]+)", token)
+        fecha = token.startswith("</")
+        if fecha:
+            nivel = max(nivel - 1, 0)
+        if not atual:
+            inicio = nivel
+        atual += token
+        if nome and not fecha and not token.endswith("/>") and not token.startswith("<!"):
+            etiqueta = nome.group(1).lower()
+            if etiqueta not in VAZIOS:
+                nivel += 1
+                if etiqueta in BRUTOS:
+                    bruto = etiqueta
+    quebrar()
+    return "\n".join(linhas) + "\n"
+
+
 def page(fname, title, descricao, body):
-    html = moldura(fname, title, descricao, body)
-    return html.replace("<body>\n", "<body>\n" + sprite(html) + "\n", 1)
+    return indentar(moldura(fname, title, descricao, body))
 
 
 def moldura(fname, title, descricao, body):
@@ -367,22 +429,9 @@ def ticker_s4():
 </div>"""
 
 
-CONTADOR = (("d", "dias"), ("h", "horas"), ("m", "minutos"), ("s", "segundos"))
-
-
 def bloco_largada():
-    """Com a data em data.py, contador real feito por js/main.js. Sem data, so o aviso."""
-    if not data.S4_LARGADA:
-        return '    <p class="cd-aviso">Largada: <strong>data a anunciar</strong></p>'
-    quando = datetime.datetime.fromisoformat(data.S4_LARGADA).strftime("%d/%m/%Y")
-    blocos = ['<li><span class="cd-num cd-{}">--</span> <span class="cd-rotulo">{}</span></li>'.format(chave, rotulo)
-              for chave, rotulo in CONTADOR]
-    # sem JavaScript, a lista fica escondida e a data escrita responde
-    return """    <p class="cd-data">Largada em <time datetime="{}">{}</time>.</p>
-    <p class="oculto cd-resumo"></p>
-    <ul class="cd" aria-hidden="true" data-alvo="{}" hidden>
-{}
-    </ul>""".format(escape(data.S4_LARGADA), quando, escape(data.S4_LARGADA), juntar(blocos, "      "))
+    ano, mes, dia = data.S4_LARGADA.split("-")
+    return '    <p class="cd-aviso">Largada: <strong>{}/{}/{}</strong></p>'.format(dia, mes, ano)
 
 
 def secao_contagem():
@@ -390,10 +439,9 @@ def secao_contagem():
     if (IMG / "carro-s4.webp").is_file():
         carro = ('\n    <figure class="contagem-carro"><img src="img/carro-s4.webp" width="2000" height="667" '
                  'loading="lazy" decoding="async" alt="Carro de fórmula branco, visto de lado"></figure>')
-    chamada_relogio = "O relógio corre para a nova temporada" if data.S4_LARGADA else "A nova temporada vem aí"
     return f"""<section class="contagem" aria-labelledby="contagem-titulo">
   <div class="container">
-    <h2 id="contagem-titulo">{manchete("Temporada 4", chamada_relogio)}</h2>
+    <h2 id="contagem-titulo">{manchete("Temporada 4", "A nova temporada vem aí")}</h2>
     <p>Conheça o {escape(data.S4_CARRO)}, o monoposto que assume o grid da liga.</p>
 {bloco_largada()}{carro}
   </div>
@@ -414,12 +462,14 @@ def brasao_campeao():
             folhas.append('<ellipse cx="{0:.1f}" cy="{1:.1f}" rx="{2:.1f}" ry="{3:.1f}" transform="rotate({4:.0f} {0:.1f} {1:.1f})"/>'.format(
                 fx, fy, 13 * tamanho, 4.6 * tamanho, angulo + 90 + abertura))
     ramo = '<g id="s3-ramo">{}<path d="M76 162A74 74 0 0 1 40 49" fill="none" stroke="url(#s3-metal)" stroke-width="2.5"/></g>'.format("".join(folhas))
-    return ('<svg class="s3-brasao" viewBox="0 0 200 176" aria-hidden="true" focusable="false">'
+    desenho = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 176">'
             '<defs><linearGradient id="s3-metal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="176">'
             '<stop offset="0" stop-color="#FFF1BC"/><stop offset=".5" stop-color="#EBC766"/><stop offset="1" stop-color="#9C7420"/></linearGradient></defs>'
             '<g fill="url(#s3-metal)">' + ramo + '<use href="#s3-ramo" transform="matrix(-1 0 0 1 200 0)"/>'
             '<path d="M100 14l5.3 10.8 11.9 1.7-8.6 8.4 2 11.8-10.6-5.6-10.6 5.6 2-11.8-8.6-8.4 11.9-1.7z"/>'
             '<path d="M104 56h16l-14 82H84l10-58-17 7 4-19z"/></g></svg>')
+    (IMG / "brasao-s3.svg").write_text(desenho, encoding="utf-8")
+    return '<img class="s3-brasao" src="img/brasao-s3.svg" alt="" width="200" height="176">'
 
 
 def etapas_campeao():

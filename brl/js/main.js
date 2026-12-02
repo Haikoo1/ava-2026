@@ -246,31 +246,6 @@
     ticker.append(botao);
   }
 
-  /* ---------- Início: contagem regressiva (só existe quando data.py tem a data da largada) ---------- */
-  function iniciarContagem() {
-    const contador = $(".cd[data-alvo]");
-    if (!contador) return;
-    const alvo = Date.parse(contador.dataset.alvo);
-    if (Number.isNaN(alvo)) return;
-    const campos = ["d", "h", "m", "s"].map((chave) => $(`.cd-${chave}`, contador));
-    const resumo = $(".contagem .cd-resumo");
-    contador.hidden = false;
-
-    const atualizar = () => {
-      const resta = Math.max(0, Math.floor((alvo - Date.now()) / 1000));
-      const partes = [resta / 86400, (resta / 3600) % 24, (resta / 60) % 60, resta % 60].map(Math.floor);
-      campos.forEach((campo, i) => {
-        const texto = String(partes[i]).padStart(2, "0");
-        if (campo.textContent !== texto) campo.textContent = texto;
-      });
-      const frase = resta === 0 ? "A temporada começou." : `Faltam cerca de ${plural(partes[0], "dia", "dias")}.`;
-      if (resumo && resumo.textContent !== frase) resumo.textContent = frase;
-      /* acerta o passo com a virada do segundo; para quando chega a zero */
-      if (resta > 0) setTimeout(atualizar, 1000 - (Date.now() % 1000));
-    };
-    atualizar();
-  }
-
   /* ---------- Contato: validação com mensagens claras, sem enviar nada ---------- */
   function iniciarFormulario() {
     const form = $("form.formulario");
@@ -337,7 +312,7 @@
   }
 
   /* uma falha em um recurso não derruba os outros */
-  for (const iniciar of [iniciarMenu, iniciarBuscaEquipes, iniciarFiltroClassificacao, iniciarSubnav, iniciarTicker, iniciarContagem, iniciarFormulario]) {
+  for (const iniciar of [iniciarMenu, iniciarBuscaEquipes, iniciarFiltroClassificacao, iniciarSubnav, iniciarTicker, iniciarFormulario]) {
     try { iniciar(); } catch (erro) { console.error(erro); }
   }
 })();
