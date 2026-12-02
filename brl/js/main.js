@@ -1,6 +1,4 @@
-/* BRL: camada de comportamento.
-   O site funciona sem este arquivo. Cada bloco abaixo só age se a página tiver o elemento,
-   e todo controle que depende de JavaScript é criado aqui, para não sobrar botão sem função. */
+/* O site funciona sem este arquivo: todo controle que depende de JavaScript é criado aqui. */
 (() => {
   "use strict";
 
@@ -22,7 +20,6 @@
 
   const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
-  /* campo de busca com contagem anunciada por leitor de tela */
   function criarBusca(id, rotulo, aoMudar) {
     const caixa = criar("div", { class: "busca" });
     const etiqueta = criar("label", { for: id }, rotulo);
@@ -94,7 +91,6 @@
         if (visivel) total += 1;
       }
       apoio.forEach((no) => mostrar(no, termo === ""));
-      /* na busca, saem os atalhos e as chamadas longas, para o resultado aparecer logo */
       mostrar(subnav.parentElement, termo === "");
       $("main").classList.toggle("buscando", termo !== "");
       for (const bloco of recolhiveis) {
@@ -250,8 +246,7 @@
     ticker.append(botao);
   }
 
-  /* ---------- Início: contagem regressiva ----------
-     O contador só existe quando o gerador recebe a data da largada (data-alvo). */
+  /* ---------- Início: contagem regressiva (só existe quando data.py tem a data da largada) ---------- */
   function iniciarContagem() {
     const contador = $(".cd[data-alvo]");
     if (!contador) return;

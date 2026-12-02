@@ -1,20 +1,3 @@
-/* =========================================================
-   BRL - Liga de automobilismo virtual
-   Linguagem de transmissão de corrida e pintura de carro:
-   carbono e branco, vermelho de corrida, cortes inclinados,
-   zebra no rodapé. Ouro significa campeão. Itálico só no logotipo.
-
-   Três camadas de variáveis:
-   1. modo claro/escuro: --pagina, --sup, --sup-2, --texto-cor,
-      --texto-2, --regua-cor (os gráficos consomem);
-   2. contexto da superfície: --fg, --fg-2, --regua,
-      --superficie, --foco, --botao-*, --realce;
-   3. temporada: .tema-sN define --acento, --acento-forte e
-      --acento-sobre-escuro.
-
-   Movimento só em CSS, no fim do arquivo. Nada nasce invisível.
-   ========================================================= */
-
 /* ---------- fontes locais ---------- */
 @font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 600; font-display: swap;
   src: url("../fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
@@ -29,10 +12,7 @@
 @font-face { font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap;
   src: url("../fonts/barlow-latin-700-normal.woff2") format("woff2"); }
 
-/* ---------- tokens ---------- */
-/* Modo claro ou escuro, conforme o aparelho. Cada cor que muda é escrita uma única vez:
-   var(--m-claro, valor-claro) var(--m-escuro, valor-escuro).
-   O modo ligado vale "initial" (usa o valor); o outro fica vazio. */
+/* cores por tema: var(--m-claro, A) var(--m-escuro, B) resolve para um dos dois conforme o sistema */
 :root {
   --m-claro: initial;
   --m-escuro: ;
@@ -41,24 +21,19 @@
 @media (prefers-color-scheme: dark) {
   :root { --m-claro: ; --m-escuro: initial; color-scheme: dark; }
 }
-/* impressão sempre clara */
 @media print {
   :root:root:root { --m-claro: initial; --m-escuro: ; color-scheme: light; }
 }
 
 :root {
-  /* cores fixas */
   --ouro-claro: #E0BE6A;
 
-  /* a cor de corrida da BRL */
   --corrida: #D80F1E;
   --corrida-funda: #9E0812;
 
-  /* cores por modo: branco de pintura / preto carbono */
   --pagina:    var(--m-claro, #F2F2F0) var(--m-escuro, #0B0C0D);
   --sup:       var(--m-claro, rgba(255, 255, 255, .68)) var(--m-escuro, rgba(255, 255, 255, .05));
   --sup-2:     var(--m-claro, rgba(16, 17, 19, .08)) var(--m-escuro, rgba(255, 255, 255, .1));
-  /* o fundo do site: largada, miolo e chegada */
   --ceu-largada:  var(--m-claro, #FBFAF9) var(--m-escuro, #0A0B0D);
   --ceu-subida:   var(--m-claro, #F7ECEB) var(--m-escuro, #160A0D);
   --ceu-meio:     var(--m-claro, #F1DADB) var(--m-escuro, #35090F);
@@ -73,16 +48,11 @@
   --serie:     var(--m-claro, #3A3D43) var(--m-escuro, #A6AAB1);
   --ford:      var(--m-claro, #1D4ED8) var(--m-escuro, #6C96FF);
   --honda:     var(--m-claro, #C0152F) var(--m-escuro, #FF6477);
-  /* placas de cronometragem: invertem o fundo */
   --placa-fundo: var(--m-claro, #101113) var(--m-escuro, #F3F3F1);
   --placa-texto: var(--m-claro, #FFFFFF) var(--m-escuro, #101113);
-  --tira: rgba(125, 128, 136, .11);
-  /* fibra de carbono: duas tramas cruzadas quase invisíveis */
   --carbono:
     repeating-linear-gradient(45deg, rgba(255, 255, 255, .022) 0 2px, transparent 2px 5px),
     repeating-linear-gradient(-45deg, rgba(0, 0, 0, .28) 0 2px, transparent 2px 5px);
-  /* corte inclinado de pintura */
-  --corte: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
   --sombra:
     0 1px 2px rgba(0, 0, 0, .08), 0 14px 32px -22px rgba(0, 0, 0, .45);
   --sombra-alta:
@@ -91,12 +61,12 @@
   --titulo: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
   --texto: "Barlow", Arial, Helvetica, sans-serif;
   --pneu-soft: #D5302B;
-  --pneu-hard: #E7E7E8;             /* faixa lateral sobre a borracha */
+  --pneu-hard: #E7E7E8;
   --pneu-wet: #2F80E0;
   --raio: 2px;
   --respiro: clamp(3.5rem, 8vw, 7rem);
-  --margem: clamp(32px, 8vw, 112px);   /* soma das duas laterais */
-  --topo-h: 4.5rem;                    /* altura do topo fixo, para âncoras */
+  --margem: clamp(32px, 8vw, 112px);
+  --topo-h: 4.5rem;
   --suave: cubic-bezier(.2, .7, .2, 1);
 }
 
@@ -107,8 +77,7 @@
   --acento-sobre-escuro: #FF656D;
 }
 
-/* contexto da página: segue o modo */
-:root, :root .grafico, :root .tabela-rolagem {
+:root, :root .grafico {
   --fg: var(--texto-cor);
   --fg-2: var(--texto-2);
   --regua: var(--regua-cor);
@@ -121,8 +90,8 @@
   --botao-hover: var(--corrida-funda);
   --sobre-realce: var(--m-claro, #FFFFFF) var(--m-escuro, #18191B);
 }
-:root, :root .grafico, :root .tabela-rolagem { --realce: var(--acento); }
-:root .grafico, :root .tabela-rolagem { color: var(--fg); }
+:root, :root .grafico { --realce: var(--acento); }
+:root .grafico { color: var(--fg); }
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -130,7 +99,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: var(--topo-h);   /* âncoras e foco não ficam sob o topo fixo */
+  scroll-padding-top: var(--topo-h);
 }
 
 body {
@@ -151,7 +120,7 @@ body {
 body > * { flex-shrink: 0; }
 body > main { flex: 1 0 auto; display: flex; flex-direction: column; overflow-x: clip; }
 main > * { flex-shrink: 0; }
-main > .chamada { margin-top: auto; }       /* em tela alta, encosta no rodapé */
+main > .chamada { margin-top: auto; }
 
 :where(h1, h2, h3, h4) {
   margin: 0 0 .5em;
@@ -160,7 +129,6 @@ main > .chamada { margin-top: auto; }       /* em tela alta, encosta no rodapé 
   line-height: 1.05;
   text-wrap: balance;
 }
-/* sem :where no h1, para vencer a regra h1 do normalize.css */
 h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
 :where(h2) { font-size: clamp(2rem, 4vw, 2.75rem); }
 :where(h3) { font-size: 1.5rem; font-weight: 600; line-height: 1.15; }
@@ -251,7 +219,6 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
 }
 .menu a:hover, .menu a[aria-current="page"] { color: var(--texto-cor); text-decoration: none; }
 
-/* botão do menu: só em telas estreitas */
 .nav-botao {
   align-self: center;
   display: flex;
@@ -300,7 +267,6 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
     border: 0;
     border-bottom: 3px solid var(--corrida);
   }
-  /* a barra continua visível; só a página abaixo escurece */
   .nav::backdrop { background: linear-gradient(transparent 57px, rgba(8, 9, 11, .55) 57px); }
   .menu li + li { border-top: 1px solid var(--regua-cor); }
   .menu li { margin-inline: 20px; }
@@ -315,7 +281,6 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   .barra { height: 60px; }
   .logo { padding: 0 34px 2px 22px; font-size: 2.25rem; }
   .nav-botao { display: none; }
-  /* em telas largas o menu fica sempre aberto, na própria barra */
   .nav { display: flex; position: static; inset: auto; width: auto; height: auto; margin: 0; padding: 0; overflow: visible; color: inherit; background: none; border: 0; }
   .menu { display: flex; margin-right: -14px; }
   .menu li { display: flex; }
@@ -341,10 +306,9 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
 
 /* ---------- botões ---------- */
 .botao {
-  display: inline-block;
-  padding: 11px 22px;
+
   font-family: var(--titulo);
-  font-size: 1.2rem;
+
   font-weight: 600;
   line-height: 1.3;
   text-align: center;
@@ -352,23 +316,19 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   color: var(--botao-texto);
   background: var(--botao-fundo);
   border: 2px solid var(--botao-fundo);
-  border-radius: var(--raio);
+
   cursor: pointer;
-  transition: transform .25s var(--suave), box-shadow .25s var(--suave), background-color .2s, border-color .2s, color .2s;
+
 }
 .botao:hover {
   background: var(--botao-hover);
   border-color: var(--botao-hover);
   text-decoration: none;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 22px -12px rgba(0, 0, 0, .55);
+
 }
-.botao:active { transform: translateY(0); box-shadow: none; }
-.botao .icone { margin-left: .4em; transition: transform .25s var(--suave); }
-.botao .icone:first-child { margin: 0 .4em 0 0; }
-.botao:hover .icone--seta { transform: translateX(4px); }
-/* secundario e contorno: so a linha, na cor do texto */
-.botao.secundario { color: var(--fg); background: var(--sup); border-color: var(--regua-forte); }
+.botao:active {  box-shadow: none; }
+
+.botao.secundario { color: var(--fg);  border-color: var(--regua-forte); }
 .botao.secundario:hover { color: var(--fg); background: var(--sup-2); border-color: var(--regua-forte); }
 .botao.contorno { color: var(--fg); background: transparent; border-color: var(--fg); }
 .botao.contorno:hover { color: var(--pagina); background: var(--fg); }
@@ -380,18 +340,15 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
 .faixa + .faixa { padding-top: 0; }
 .faixa > .container > :last-child { margin-bottom: 0; }
 
-/* abertura de seção: título grande */
 .faixa-cabeca { margin-bottom: clamp(2rem, 4.5vw, 3.25rem); }
 .faixa-cabeca h2 {
-  max-width: 17ch;
+
   margin-bottom: .3em;
   font-size: clamp(2.6rem, 6.6vw, 4.75rem);
   line-height: .93;
 }
 .faixa-cabeca p { max-width: 52ch; margin-bottom: 0; font-size: 1.2rem; color: var(--fg-2); }
-.faixa-cabeca > * + .acoes { margin-top: 1.25rem; }
-.container > * + .faixa-cabeca { margin-top: clamp(3rem, 6vw, 4.5rem); }
-/* título e texto lado a lado */
+
 @media (min-width: 900px) {
   .faixa .faixa-cabeca:has(> h2 + p:last-child) {
     display: grid;
@@ -402,26 +359,23 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   .faixa .faixa-cabeca:has(> h2 + p:last-child) > * { margin-bottom: 0; }
 }
 
-.duas-colunas, .grade-graficos {
+.duas-colunas {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
 }
 .duas-colunas { gap: 2.75rem; }
-.grade-graficos { gap: 1.5rem; }
-.duas-colunas > *, .grade-graficos > * { min-width: 0; margin-block: 0; }
-.duas-colunas > * > :last-child { margin-bottom: 0; }
-.container > :where(.duas-colunas, .grade-graficos, .grafico, .tabela-rolagem)
-  + :where(.duas-colunas, .grade-graficos, .grafico, .tabela-rolagem) { margin-top: 1.5rem; }
 
-/* os gráficos trazem o próprio visual (charts.css); aqui só o encaixe */
+.duas-colunas > * { min-width: 0; margin-block: 0; }
+.duas-colunas > * > :last-child { margin-bottom: 0; }
+
 .grafico { min-width: 0; max-width: 100%; }
 
 /* ---------- hero ---------- */
 .hero {
   position: relative;
   isolation: isolate;
-  overflow: hidden;          /* reserva */
+  overflow: hidden;
   overflow: clip;
   display: flex;
   flex-direction: column;
@@ -431,34 +385,10 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   padding-block: clamp(3.5rem, 9svh, 8rem) clamp(2rem, 6svh, 4.5rem);
 }
 @media (min-height: 600px) { .hero { min-height: max(34rem, min(calc(100svh - var(--topo-h) - 5rem), 54rem)); } }
-/* sem foto: a lateral de um carro de corrida, cortada em diagonal */
-.hero:not(.hero--foto)::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 42%;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(112deg,
-    transparent 0 44%, #F3F3F1 44% 45.2%, transparent 45.2% 47%,
-    var(--corrida) 47% 78%, var(--corrida-funda) 78% 90%,
-    transparent 90% 91.6%, var(--corrida) 91.6% 94%, transparent 94%);
-}
-@media (min-width: 900px) {
-  .hero:not(.hero--foto)::before {
-    inset: 0;
-    height: auto;
-    background: linear-gradient(112deg,
-      transparent 0 62%, #F3F3F1 62% 62.7%, transparent 62.7% 63.8%,
-      var(--corrida) 63.8% 82%, var(--corrida-funda) 82% 91%,
-      transparent 91% 92%, var(--corrida) 92% 93.6%, transparent 93.6%);
-  }
-}
 
 .hero > .container { position: relative; z-index: 1; }
 .hero > .container > :last-child { margin-bottom: 0; }
 
-/* com foto: a imagem cobre tudo, sob um véu que garante o contraste */
 .hero-foto {
   position: absolute;
   inset: 0;
@@ -467,36 +397,12 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   height: 100%;
   max-width: none;
   object-fit: cover;
-  /* a foto se dissolve no fundo da página, sem emenda */
   opacity: var(--foto-forca);
   -webkit-mask-image: linear-gradient(#000 35%, transparent 97%);
   mask-image: linear-gradient(#000 35%, transparent 97%);
 }
 .hero--foto { padding-bottom: clamp(3.5rem, 6svh, 4.5rem); }
 .hero--foto .hero-texto p { color: var(--fg); }
-.hero--foto .hero-arte { display: none; }
-
-/* arte decorativa opcional gerada na página */
-.hero-arte {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  overflow: hidden;
-  pointer-events: none;
-  color: #FFFFFF;
-  -webkit-mask-image: linear-gradient(100deg, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, .5) 35%, #000 70%);
-  mask-image: linear-gradient(100deg, rgba(0, 0, 0, .35) 0%, rgba(0, 0, 0, .5) 35%, #000 70%);
-}
-:not(svg).hero-arte svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
-.hero-arte-tracado { stroke-opacity: .75; stroke-width: 3; }
-.hero-arte-linhas { display: none; }
-@media (min-width: 900px) {
-  /* o traçado some antes de chegar aos botões */
-  .hero .hero-arte { translate: 9% 0; -webkit-mask-image: linear-gradient(#000 58%, transparent 76%); mask-image: linear-gradient(#000 58%, transparent 76%); }
-}
 
 .hero-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
 .hero-grade > * { min-width: 0; }
@@ -533,25 +439,15 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   overflow: clip;
   padding-block: clamp(3.75rem, 9vw, 7rem) clamp(2.5rem, 5vw, 3.5rem);
 }
-/* linhas de velocidade */
 .cabecalho-pagina::after {
-  content: "";
+
   position: absolute;
-  top: 18%;
-  bottom: 18%;
+
   right: 0;
   z-index: -1;
-  width: min(52%, 640px);
-  background:
-    linear-gradient(90deg, transparent, rgba(184, 184, 185, .55)) right 0 top 4% / 78% 1px,
-    linear-gradient(90deg, transparent, rgba(184, 184, 185, .3)) right 0 top 22% / 52% 1px,
-    linear-gradient(90deg, transparent, rgba(184, 184, 185, .65)) right 0 top 41% / 94% 2px,
-    linear-gradient(90deg, transparent, rgba(184, 184, 185, .25)) right 0 top 63% / 66% 1px,
-    linear-gradient(90deg, transparent, rgba(184, 184, 185, .45)) right 0 top 78% / 86% 1px,
-    linear-gradient(90deg, transparent, rgba(184, 184, 185, .2)) right 0 top 97% / 40% 1px;
-  background-repeat: no-repeat;
+
   transform: skewY(-7deg);
-  opacity: .7;
+
 }
 
 .cabecalho-pagina h1 {
@@ -562,15 +458,13 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   letter-spacing: -.01em;
 }
 .cabecalho-pagina p { max-width: 54ch; margin: 0; font-size: 1.2rem; color: var(--fg-2); }
-.cabecalho-pagina p + p, .cabecalho-pagina .acoes { margin-top: 1.25rem; }
 
 /* ---------- navegação por âncoras ---------- */
 .subnav { border-bottom: 1px solid var(--regua-cor); color: var(--texto-cor); }
 .subnav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 32px; margin-block: 0; padding: 0; }
 .subnav > ul { width: min(1120px, 100% - var(--margem)); margin-inline: auto; }
 .subnav a {
-  display: flex;
-  align-items: center;
+
   gap: 8px;
   padding: 14px 0 11px;
   font-family: var(--titulo);
@@ -589,21 +483,17 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   display: inline-block;
   margin: 0 0 .75rem;
   padding: 3px 10px;
-  font-family: var(--texto);
-  font-size: .875rem;
-  font-weight: 500;
+
   line-height: 1.4;
-  letter-spacing: 0;
+
   vertical-align: middle;
   border: 1px solid var(--regua-forte);
-  border-radius: var(--raio);
+
 }
 .selo--encerrada { color: var(--fg-2); border-color: currentColor; }
 .selo--breve { color: var(--botao-texto); background: var(--botao-fundo); border-color: var(--botao-fundo); }
 :is(.tema-s1, .tema-s2, .tema-s3, .tema-s4) .selo--encerrada { color: var(--fg); border-color: var(--realce); }
 :is(.tema-s1, .tema-s2, .tema-s3, .tema-s4) .selo--breve { color: var(--sobre-realce); background: var(--realce); border-color: var(--realce); }
-
-:where(h1, h2, h3) .selo { margin: 0 0 0 .5rem; }
 
 /* ---------- números ---------- */
 .numeros {
@@ -615,7 +505,7 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   font-variant-numeric: tabular-nums;
 }
 .numeros > div { display: flex; flex-direction: column; min-width: 0; }
-.numeros dt > .icone { display: block; width: 26px; height: 26px; margin-bottom: 10px; color: var(--realce); }
+.numeros dt > .icone {  width: 26px; height: 26px; margin-bottom: 10px; color: var(--realce); }
 .numeros dt {
   font-family: var(--titulo);
   font-size: clamp(4.25rem, 11vw, 8.5rem);
@@ -626,8 +516,6 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
 .numeros dd { max-width: 18ch; margin: 14px 0 0; font-size: 1.1rem; line-height: 1.35; color: var(--fg-2); }
 
 /* ---------- campeões: o piloto em um bloco ouro, os outros ao lado ---------- */
-@media (min-width: 900px) {
-}
 
 /* ---------- antes e com o site ---------- */
 .fluxo { display: grid; grid-template-columns: minmax(0, 1fr) 9rem minmax(0, 1.35fr); align-items: stretch; }
@@ -649,11 +537,11 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
 .fluxo-antes li:nth-child(3) { padding-left: 32px; }
 .fluxo-linhas { width: 100%; height: calc(100% - 3.2rem); align-self: end; }
 .fluxo-linhas path { fill: none; stroke: var(--ouro); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.fluxo-site { padding: 24px 28px; background: var(--sup); border: 1px solid var(--regua); border-top: 4px solid var(--corrida); border-radius: var(--raio); box-shadow: var(--sombra-alta); }
+
 .fluxo-marca { margin: 0 0 .75rem; font-family: var(--titulo); font-style: italic; font-weight: 800; font-size: 4rem; line-height: 1; }
 .fluxo-site li { border-top: 1px solid var(--regua); }
 .fluxo-site a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; padding: 14px 0; color: var(--fg); text-decoration: none; transition: transform .25s var(--suave); }
-.fluxo-site a:hover { transform: translateX(5px); }
+
 .fluxo-site a:hover strong { text-decoration: underline; text-decoration-color: var(--ouro); text-underline-offset: 5px; }
 .fluxo-site a:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
 .fluxo-site strong { font-family: var(--titulo); font-size: 1.5rem; font-weight: 600; }
@@ -661,7 +549,7 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
 @media (max-width: 860px) {
   .fluxo { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .fluxo-linhas { display: none; }
-  .fluxo-antes li:nth-child(n) { padding-left: 18px; }
+
 }
 
 /* ---------- calendários ---------- */
@@ -687,12 +575,6 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
 .cal-layout { grid-column: 3; max-width: 9rem; font-size: .95rem; text-align: right; color: var(--fg-2); }
 .calendario + * { margin-top: 1.5rem; }
 
-/* calendário sozinho numa faixa: duas colunas no computador, lendo de cima para baixo */
-@media (min-width: 900px) {
-  .faixa > .container > .calendario:not(.calendario--compacto, .calendario--mapas) { columns: 2; column-gap: 4rem; border-top: 0; }
-  .faixa > .container > .calendario:not(.calendario--compacto, .calendario--mapas) > li { break-inside: avoid; border-top: 1px solid var(--regua); border-bottom: 0; }
-}
-
 .calendario--compacto { columns: 3 13rem; column-gap: 2rem; border-top: 0; }
 .calendario--compacto > li {
   grid-template-columns: 2.25rem minmax(0, 1fr);
@@ -702,9 +584,7 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   border-bottom: 0;
 }
 .calendario--compacto .cal-pista { font-size: 1.3rem; }
-.calendario--compacto .cal-layout { grid-column: 2; max-width: none; text-align: left; }
 
-/* nome da corrida (temporada 1) e subtítulo de fase */
 .cal-corrida { grid-column: 2 / -1; font-size: .95rem; line-height: 1.35; color: var(--fg-2); }
 .cal-fase {
   margin: 2.5rem 0 .75rem;
@@ -714,19 +594,14 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   line-height: 1.15;
   color: var(--realce);
 }
-.cal-fase:first-child { margin-top: 0; }
-.calendario > li.cal-fase { display: block; grid-column: 1 / -1; column-span: all; box-shadow: none; }
 
-/* mapa do traçado: SVG embutido, na cor do texto */
 .cal-mapa { display: block; grid-column: 1 / -1; width: 64px; height: 44px; color: var(--fg); transition: color .25s, transform .4s var(--suave); }
 .cal-mapa > svg, .cabecalho-tracado > svg { display: block; width: 100%; height: 100%; max-width: none; overflow: visible; }
 
-/* calendário com mapas: mural de traçados */
 .calendario.calendario--mapas {
   columns: auto;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.25rem), 1fr));
-  gap: 0 1.25rem;
+
   border-top: 0;
 }
 .calendario--mapas > li {
@@ -739,7 +614,6 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   border-bottom: 0;
 }
 .calendario--mapas .cal-mapa { grid-row: 1; width: 100%; height: clamp(84px, 11vw, 118px); margin-bottom: 14px; }
-/* quem não tem mapa guarda o mesmo espaço, para as linhas baterem */
 .calendario--mapas > li:not(.cal-fase):not(:has(> .cal-mapa))::before {
   content: "";
   grid-column: 1 / -1;
@@ -751,27 +625,9 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
 .calendario--mapas .cal-pista { grid-column: 2; min-width: 0; font-size: 1.35rem; }
 .calendario--mapas .cal-corrida, .calendario--mapas .cal-layout { grid-column: 1 / -1; max-width: none; text-align: left; }
 .calendario.calendario--mapas > li:hover { background-color: transparent; box-shadow: none; border-top-color: var(--realce); }
-.calendario--mapas > li:hover .cal-mapa { color: var(--realce); transform: scale(1.07); }
+.calendario--mapas > li:hover .cal-mapa { color: var(--realce);  }
 
 /* ---------- logotipos ---------- */
-/* silhuetas de fundo transparente na cor do texto: claras no escuro, escuras no claro.
-   --alt acerta o peso visual de cada desenho; --escala reduz dentro de cartões. */
-
-
-
-
-
-
-
-
-
-
-
-/* sem arquivo de logo, o nome vira uma plaqueta discreta */
-
-
-
-
 
 /* ---------- créditos das imagens ---------- */
 .creditos { font-size: .9rem; color: var(--fg-2); }
@@ -811,7 +667,7 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   text-align: right;
   white-space: nowrap;
 }
-.equipe-pontos small { font-family: var(--texto); font-size: .85rem; font-weight: 400; color: var(--fg-2); }
+
 .equipe-montadora {
   display: flex;
   align-items: center;
@@ -822,7 +678,7 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   color: var(--fg-2);
 }
 .equipe-montadora::before { content: ""; flex-shrink: 0; width: 18px; height: 6px; background: var(--realce); }
-.equipe-montadora > .icone { width: 18px; height: 18px; }
+
 .equipe-montadora--ford::before { background: var(--ford); }
 .equipe-montadora--honda::before { background: var(--honda); }
 
@@ -837,7 +693,6 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
 }
 .equipe-pilotos span { min-width: 0; }
 .equipe-pilotos b { font-weight: 700; }
-.equipe-vazio { margin: 0; padding: 9px 0; color: var(--fg-2); border-top: 1px solid var(--regua); }
 
 /* ---------- linha do tempo ---------- */
 .linha-tempo { list-style: none; margin-block: 0; padding: 0; }
@@ -863,7 +718,6 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
 .linha-tempo > li:last-child { padding-bottom: 0; }
 .linha-tempo h3 { margin-bottom: .25em; }
 .linha-tempo p { margin: 0; color: var(--fg-2); }
-.linha-tempo p + p { margin-top: .75em; }
 
 /* ---------- regras ---------- */
 .regras { list-style: none; margin-block: 0; padding: 0; border-top: 2px solid var(--regua-forte); }
@@ -903,18 +757,14 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   box-shadow: inset 0 0 0 4px var(--faixa-pneu), inset 0 0 0 9px #18191B, inset 0 0 0 11px #99999A;
 }
 .pneu i { transition: transform .6s var(--suave); }
-.pneu:hover i { transform: rotate(180deg) scale(1.08); }
+
 .pneu.soft i { --faixa-pneu: var(--pneu-soft); }
 .pneu.wet i { --faixa-pneu: var(--pneu-wet); }
 
 /* ---------- overtake ---------- */
 .ots {
   margin-block: 2rem 0;
-  padding: clamp(1.5rem, 4vw, 2rem);
-  background: var(--sup);
-  border: 1px solid var(--regua);
-  border-radius: var(--raio);
-  box-shadow: var(--sombra-alta);
+
 }
 
 .ots > :first-child { margin-top: 0; }
@@ -926,7 +776,7 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.ots-barra { height: 10px; margin: 1rem 0; background: var(--sup-2); }
+.ots-barra {  margin: 1rem 0; background: var(--sup-2); }
 .ots-barra > div {
   width: 100%;
   height: 100%;
@@ -958,7 +808,7 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
 
 .passos > li:has(> .icone) { padding-right: 3.75rem; }
 .passos > li > .icone { position: absolute; top: 18px; right: 6px; width: 32px; height: 32px; color: var(--realce); transition: transform .3s var(--suave); }
-.passos > li:hover > .icone { transform: translateX(-4px) scale(1.1); }
+
 .passos > li::before { color: var(--realce); }
 
 .aviso {
@@ -967,11 +817,8 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   background: var(--sup);
   border: 1px solid var(--regua);
   border-left: 4px solid var(--realce);
-  border-radius: var(--raio);
-}
 
-.nota { font-size: .95rem; color: var(--fg-2); }
-* + .nota { margin-top: 1.25rem; }
+}
 
 /* ---------- formulário ---------- */
 .formulario { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
@@ -987,13 +834,12 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   color: var(--texto-cor);
   background: var(--sup);
   border: 1px solid var(--borda-campo);
-  border-radius: var(--raio);
+
 }
 .formulario textarea { min-height: 8rem; resize: vertical; }
-.formulario :where(input, textarea, select):hover { border-color: var(--texto-cor); box-shadow: var(--sombra); }
+.formulario :where(input, textarea, select):hover { border-color: var(--texto-cor);  }
 .formulario :where(input, textarea, select):focus-visible { outline: 3px solid var(--foco); outline-offset: 1px; }
 .formulario .botao { justify-self: start; margin-top: 18px; }
-.formulario .acoes .botao { margin-top: 0; }
 
 /* ---------- as temporadas: uma sequência; a próxima ganha o bloco cheio ---------- */
 .temporadas {
@@ -1013,13 +859,7 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   padding: 20px 0 0;
   border-top: 6px solid var(--realce);
 }
-.temporada.tema-s4 {
-  padding: 20px 22px 18px;
-  background: var(--sup);
-  border-radius: var(--raio);
-  box-shadow: var(--sombra-alta);
-}
-.temporada > .icone { width: 38px; height: 38px; margin: 0 0 14px; color: var(--realce); stroke-width: 1.4; }
+
 .temporada .selo { margin-bottom: 12px; }
 .temporada h3 { margin-bottom: .4em; font-size: 2.1rem; font-weight: 800; line-height: 1; }
 .temporada p { color: var(--fg-2); }
@@ -1072,10 +912,7 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-content: start;
-  column-gap: 18px;
-  padding: 20px 22px;
-  background: var(--sup-2);
-  border-left: 6px solid var(--realce);
+
   border-radius: var(--raio);
 }
 .modelos > li > .icone { grid-column: 1; grid-row: 1 / span 3; width: 40px; height: 40px; color: var(--realce); transition: transform .35s var(--suave); }
@@ -1090,23 +927,20 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 20px;
+
   list-style: none;
   font-family: var(--titulo);
   font-size: 1.35rem;
   font-weight: 600;
   line-height: 1.25;
   color: var(--fg);
-  background: var(--sup);
-  border: 1px solid var(--regua);
-  border-left: 5px solid var(--realce);
-  border-radius: var(--raio);
+
   box-shadow: var(--sombra);
   cursor: pointer;
   transition: box-shadow .25s, border-color .25s;
 }
 .recolhivel > summary::-webkit-details-marker { display: none; }
-.recolhivel > summary:hover { border-color: var(--realce); box-shadow: var(--sombra-alta); }
+
 .recolhivel > summary > .icone { width: 26px; height: 26px; color: var(--realce); }
 .recolhivel > summary::after {
   content: "";
@@ -1121,7 +955,7 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
 }
 .recolhivel[open] > summary::after { margin-top: 5px; transform: rotate(225deg); }
 .recolhivel > summary + * { margin-top: 1.5rem; }
-.recolhivel > :not(summary) + * { margin-top: 1.5rem; }
+
 .recolhivel > :last-child { margin-bottom: 0; }
 @supports selector(::details-content) {
   .recolhivel::details-content {
@@ -1130,7 +964,6 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
     overflow: clip;
     transition: height .45s var(--suave), content-visibility .45s allow-discrete;
   }
-  /* a folga evita cortar sombra e foco nas bordas */
   .recolhivel[open]::details-content { height: auto; overflow-clip-margin: 24px; }
 }
 
@@ -1141,7 +974,7 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
   padding-block: var(--respiro);
 }
 .chamada::before {
-  content: "";
+
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -1157,19 +990,18 @@ h1 { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 4rem); }
 main:focus { outline: none; }
 .faixa > .container > h3 { margin-bottom: 1rem; }
 .faixa > .container > * + h3 { margin-top: clamp(2.75rem, 6vw, 4rem); }
-.faixa > .container > .aviso { margin: 0 0 2.5rem; }
+
 .duas-colunas h3 { margin-bottom: 1rem; }
-.duas-colunas > * > .regras + h3 { margin-top: 2.5rem; }
+
 h3 + .ots { margin-top: 0; }
 .faixa-cabeca p .selo, .linha-tempo p .selo { margin: 0 .5rem 0 0; vertical-align: .1em; }
 .regras .pneus { margin: .5rem 0 0; }
 
-/* subnav dentro de um .container: sem caixa própria, só a régua */
 .container > .subnav { background: transparent; border-bottom: 0; }
 .container > .subnav > ul { width: auto; margin-inline: 0; }
 
 /* ---------- rodapé ---------- */
-.rodape { padding-block: 3rem; font-size: .95rem; border-top: 1px solid var(--regua-cor); }
+.rodape { padding-block: 3rem; font-size: .95rem;  }
 .rodape-grade {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1184,8 +1016,7 @@ h3 + .ots { margin-top: 0; }
 .rodape-links { align-content: start; }
 .rodape .rodape-links a { text-decoration: none; color: var(--fg); border-bottom: 1px solid var(--regua); transition: border-color .2s; }
 .rodape .rodape-links a:hover { border-bottom-color: var(--regua-forte); }
-.rodape .rodape-links .icone { margin-right: 6px; }
-/* "BRL" em <strong> no rodapé é o logotipo */
+
 .rodape strong {
   margin-right: 8px;
   font-family: var(--titulo);
@@ -1195,15 +1026,12 @@ h3 + .ots { margin-top: 0; }
   color: var(--fg);
 }
 
-/* =========================================================
-   identidade de corrida: transmissão e pintura de carro
-   ========================================================= */
+/* ---------- identidade de corrida: transmissão e pintura de carro ---------- */
 h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
 .faixa-cabeca h2 { max-width: 19ch; }
 
-/* assinatura das aberturas: três cortes inclinados */
 .faixa-cabeca h2::before {
-  content: "";
+
   display: block;
   width: 78px;
   height: 14px;
@@ -1214,9 +1042,8 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
   clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
 }
 
-/* botão cortado; no foco volta a ser retângulo para o contorno aparecer */
-.botao { text-transform: uppercase; letter-spacing: .03em; }
-.botao:not(.contorno, .secundario) { padding-inline: 28px; clip-path: var(--corte); }
+.botao { text-transform: uppercase;  }
+
 .botao:not(.contorno, .secundario):focus-visible { clip-path: none; }
 
 .cabecalho-pagina::after {
@@ -1242,8 +1069,7 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
 .temporadas { counter-reset: temporada; }
 .temporada { counter-increment: temporada; border-top-width: 3px; }
 .temporada::before {
-  content: counter(temporada);
-  content: counter(temporada) / "";
+
   order: -1;
   align-self: flex-end;
   margin-bottom: -2.6rem;
@@ -1254,74 +1080,32 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
   color: var(--realce);
 }
 
-
 /* ---------- calendário: torre de cronometragem ---------- */
-.calendario { border-top-width: 4px; }
-.calendario:not(.calendario--mapas) > li:not(.cal-fase),
-.faixa > .container > .calendario:not(.calendario--compacto, .calendario--mapas) > li {
-  grid-template-columns: 3.4rem minmax(0, 1fr) auto;
-  align-items: center;
-  min-height: 3.1rem;
-  margin-top: 3px;
-  padding: 0 12px 0 0;
-  background: var(--tira);
-  border: 0;
-}
-.calendario:not(.calendario--mapas) > li > .cal-etapa {
-  grid-column: 1;
-  align-self: stretch;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 6px 0 0;
-  font-weight: 800;
-  color: var(--placa-texto);
-  background: var(--placa-fundo);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
-}
-.calendario:not(.calendario--mapas) > li:has(> .cal-corrida) > .cal-etapa { grid-row: 1 / span 2; }
-.calendario:not(.calendario--mapas) > li > .cal-corrida { padding-top: 6px; }
-.calendario:not(.calendario--mapas) > li:has(> .cal-corrida) > .cal-pista { grid-column: 2 / -1; padding-bottom: 6px; }
-.cal-pista { text-transform: uppercase; letter-spacing: .01em; }
-.calendario:not(.calendario--mapas) > li:hover { background-color: rgba(125, 128, 136, .22); box-shadow: inset -4px 0 0 var(--realce); }
 
-.calendario.calendario--mapas { gap: 3px; }
-.calendario.calendario--mapas > li:not(.cal-fase) { margin: 0; padding: 14px 12px 14px; background: var(--tira); border-top: 3px solid var(--regua); }
+.cal-pista { text-transform: uppercase; letter-spacing: .01em; }
+
+.calendario.calendario--mapas > li:not(.cal-fase) { margin: 0;    }
 .calendario--mapas > li > .cal-etapa {
   justify-self: start;
-  min-width: 2.6rem;
-  padding: 0 11px 0 6px;
-  text-align: center;
+
   font-weight: 800;
-  color: var(--placa-texto);
-  background: var(--placa-fundo);
-  clip-path: var(--corte);
+
 }
-/* etapa em cima e pista embaixo, para o nome ter a largura toda da célula */
 .calendario.calendario--mapas { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); }
 .calendario--mapas > li > .cal-pista { grid-column: 1 / -1; margin-top: 6px; font-size: 1.2rem; overflow-wrap: normal; }
 .calendario--mapas > li:not(.cal-fase) { padding-inline: 10px; }
 
 /* ---------- line-up: torre por equipe ---------- */
-.equipes > li.equipe { padding: 0 0 8px; overflow: hidden; border: 0; border-bottom: 4px solid var(--realce); }
-.equipe > * { margin-inline: 16px; }
-.equipe > .equipe-cabeca {
-  margin: 0 0 10px;
-  padding: 14px 16px 12px;
-  color: #FFFFFF;
-  background: var(--carbono), #141517;
-  border-left: 8px solid var(--acento-sobre-escuro);
-}
+
 .equipe-cabeca h3 { color: inherit; text-transform: uppercase; }
 .equipe .equipe-pontos { color: inherit; font-size: 1.7rem; font-weight: 800; }
 .equipes > li:first-child { border-bottom-color: var(--ouro); }
-.equipes > li:first-child > .equipe-cabeca { color: #101113; background: linear-gradient(150deg, #F0D58F, #D9B458); border-left-color: #101113; }
+
 .equipe-pilotos li { align-items: center; gap: 10px; }
 .equipe-pilotos li > b { margin-left: auto; }
 .equipe-pilotos li > span:not(.placa-num) { display: flex; flex: 1 1 auto; align-items: center; min-width: 0; }
 .equipe-pilotos li > b { flex: 0 1 auto; max-width: 7.5rem; line-height: 1.25; text-align: right; }
 
-/* placa de número do carro */
 .placa-num {
   display: inline-block;
   flex: none;
@@ -1336,7 +1120,7 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
   font-variant-numeric: tabular-nums;
   color: var(--placa-texto);
   background: var(--placa-fundo);
-  clip-path: var(--corte);
+
 }
 
 /* ---------- gráficos na mesma linguagem (charts.css vem depois: mais peso) ---------- */
@@ -1354,25 +1138,18 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
   background: var(--placa-fundo);
   clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
 }
-:root .grafico .g-item:not(.g-item--lider) .g-posicao:empty { background: none; }
+
 :root .grafico .g-barra, :root .grafico .g-preenchimento { border-radius: 0; }
 
-/* no hero o botão principal é branco: o vermelho já está na pintura */
 .hero { --botao-fundo: var(--placa-fundo); --botao-texto: var(--placa-texto); --botao-hover: var(--corrida); }
 .hero .botao:not(.secundario):hover { color: #FFFFFF; }
-@media (max-width: 899px) {
-  /* a pintura fica numa área só dela, acima do texto */
-  .hero:not(.hero--foto) { padding-top: 11rem; }
-  .hero:not(.hero--foto)::before { height: 9.5rem; }
-  .hero .hero-arte { display: none; }
-}
 
 /* ---------- ticker: faixa de transmissão ---------- */
 .ticker {
   display: flex;
   align-items: stretch;
   color: var(--texto-cor);
-  border-block: 1px solid var(--regua-cor);
+
 }
 .ticker-titulo {
   position: relative;
@@ -1390,9 +1167,8 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
   text-transform: uppercase;
   color: #FFFFFF;
   background: #C40D1A;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+
 }
-/* parado (movimento reduzido): rola na horizontal, sem a cópia */
 .ticker-pista { flex: 1; display: flex; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
 .ticker-pista:focus-visible { outline: 3px solid var(--foco); outline-offset: -4px; }
 .ticker-lista {
@@ -1409,13 +1185,13 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
   gap: 9px;
   padding: 11px 20px;
   font-family: var(--titulo);
-  font-size: 1.2rem;
+
   font-weight: 600;
   line-height: 1.2;
   text-transform: uppercase;
   white-space: nowrap;
 }
-.ticker-lista b { min-width: 2.4rem; padding: 0 9px; font-weight: 800; text-align: center; color: var(--placa-texto); background: var(--placa-fundo); clip-path: var(--corte); }
+.ticker-lista b {   font-weight: 800; text-align: center;    }
 @keyframes corre { to { transform: translateX(-100%); } }
 @media screen and (prefers-reduced-motion: no-preference) {
   .ticker-lista, .ticker-lista[aria-hidden="true"] {
@@ -1436,16 +1212,15 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
 }
 @media (min-width: 760px) {
   .numeros { grid-template-columns: 1.35fr repeat(3, minmax(0, 1fr)); }
-  .numeros:has(> :nth-child(3):last-child) { grid-template-columns: 1.35fr repeat(2, minmax(0, 1fr)); }
+
   .rodape-grade { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 }
 @media (min-width: 900px) {
   .duas-colunas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; }
-  .grade-graficos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grade-graficos > :only-child { grid-column: 1 / -1; }
+
 }
 @media (min-width: 1040px) {
-  .temporadas:has(> :nth-child(3):last-child) { grid-template-columns: 1fr 1fr 1.25fr; }
+
   .temporadas:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr 1fr 1.3fr; }
   .chamada > .container:has(> .acoes) {
     display: grid;
@@ -1503,13 +1278,8 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
 @media (min-width: 1040px) {
   .faixa .calendario.calendario--mapas:has(> :nth-child(10):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
-.faixa .calendario.calendario--mapas > li:not(.cal-fase) {
-  padding: 16px 12px 14px;
-  background: var(--sup);
-  border-top: 4px solid var(--realce);
-}
+
 .faixa .calendario--mapas .cal-mapa { height: clamp(92px, 12vw, 132px); margin-bottom: 16px; }
-.faixa .calendario.calendario--mapas > li:not(.cal-fase):hover { box-shadow: 0 14px 28px -18px rgba(0, 0, 0, .8); }
 
 /* ---------- pódio ---------- */
 .podio {
@@ -1535,18 +1305,17 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  height: 8.5rem;
+
   padding-top: 8px;
   font-family: var(--titulo);
-  font-size: clamp(3.5rem, 10vw, 6rem);
+
   font-weight: 800;
   line-height: 1;
   color: #FFFFFF;
   background: var(--carbono), linear-gradient(180deg, #26282C, #141517);
   border-top: 7px solid var(--acento-sobre-escuro);
 }
-.podio-1 .podio-degrau { height: 12rem; color: #101113; background: linear-gradient(160deg, #F0D58F, #C9A443); border-top-color: #FFF0C2; }
-.podio-3 .podio-degrau { height: 6.5rem; }
+.podio-1 .podio-degrau {  color: #101113;   }
 
 /* ---------- foto no topo da Início, com o corte vermelho por cima ---------- */
 @media (min-width: 900px) {
@@ -1576,27 +1345,12 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
 @keyframes desenha { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes sobe { from { clip-path: inset(70% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 
-/* ---------- ajustes da revisão ---------- */
-/* nos cartões, os logotipos largos precisam de mais altura para o nome continuar legível */
+/* ---------- ajustes de layout ---------- */
 
-
-
-/* a seta fica ao lado do nome da próxima página, e não numa linha própria */
-/* rodapé: links em duas colunas alinhadas */
 .rodape .rodape-links { display: grid; grid-template-columns: repeat(2, max-content); gap: 4px 32px; }
 
-@media print { .paginacao { display: none; } }
+/* movimento: o estado escondido existe só dentro dos keyframes, então sem animação tudo fica visível */
 
-/* =========================================================
-   Movimento
-   Usa translate, opacity, transform e clip-path. O estado
-   escondido existe só dentro dos keyframes: sem animação,
-   tudo está visível.
-   ========================================================= */
-@keyframes surge { from { opacity: 0; translate: 0 34px; } to { opacity: 1; translate: 0 0; } }
-@keyframes rola-sobe { from { opacity: 0; translate: 0 56px; scale: .96; } to { opacity: 1; translate: 0 0; scale: 1; } }
-@keyframes rola-esquerda { from { opacity: 0; translate: -64px 0; } to { opacity: 1; translate: 0 0; } }
-@keyframes rola-direita { from { opacity: 0; translate: 64px 0; } to { opacity: 1; translate: 0 0; } }
 @keyframes carga { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -1604,10 +1358,7 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
 
   .ots-barra > div { animation: carga 1.8s var(--suave) .2s both; }
 
-  /* ao rolar: só onde o navegador entende a linha do tempo de rolagem.
-     Sem suporte, tudo aparece parado e visível. */
   @supports (animation-timeline: view()) {
-    /* régua de progresso no pé do topo */
     .topo::after {
       content: "";
       position: absolute;
@@ -1621,7 +1372,6 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
       animation-timeline: scroll(root);
     }
 
-    /* títulos entram pela esquerda, como placa de box */
     .faixa-cabeca h2, .chamada h2, .faixa > .container > h3, .fluxo-antes {
       animation: rola-esquerda linear both;
       animation-timeline: view();
@@ -1632,7 +1382,6 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
       animation-timeline: view();
       animation-range: entry 0% entry 90%;
     }
-    /* textos, cartões e itens de lista sobem */
     .faixa-cabeca p, .chamada p, .chamada .acoes, .temporadas > li, .equipes > li,
     .passos > li, .modelos > li, .linha-tempo li, .regras > li, .calendario > li,
     .podio-piloto, .recolhivel > summary, .faixa .ots, .faixa .aviso, .formulario > * {
@@ -1640,7 +1389,6 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
       animation-timeline: view();
       animation-range: entry 0% entry 90%;
     }
-    /* vizinhos entram em escada */
     :is(.temporadas, .equipes, .modelos, .calendario) > li:nth-child(3n + 2) { animation-range: entry 12% entry 100%; }
     :is(.temporadas, .equipes, .modelos, .calendario) > li:nth-child(3n) { animation-range: entry 24% entry 100%; }
     /* blocos altos: trecho curto, para não ficarem apagados durante a leitura */
@@ -1649,7 +1397,6 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
       animation-timeline: view();
       animation-range: entry 0% entry 25%;
     }
-    /* o traçado de cada etapa se desenha */
     .calendario--mapas .cal-mapa {
       animation: desenha linear both;
       animation-timeline: view();
@@ -1670,43 +1417,34 @@ h1, h2, .faixa-cabeca h2, .chamada h2 { text-transform: uppercase; }
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  /* com movimento reduzido, o hover não desloca nada */
-  :is(.botao, .fluxo-antes li, .fluxo-site a):hover,
-  .passos > li:hover > .icone,
-  .calendario--mapas > li:hover .cal-mapa,
-  .link-seta:hover .icone, .botao:hover .icone, .pneu:hover i { transform: none; }
+  :is(.botao, .fluxo-antes li, .fluxo-site a):hover, .passos > li:hover > .icone, .calendario--mapas > li:hover .cal-mapa, .link-seta:hover .icone, .pneu:hover i { transform: none; }
 }
 
 @media print {
   .topo { position: static; }
   body { background: #FFFFFF; }
-  .pular, .nav, .nav-botao, .subnav, .acoes, .hero-arte, .ticker { display: none; }
+  .pular, .nav, .nav-botao, .subnav, .acoes, .ticker { display: none; }
   .recolhivel::details-content { content-visibility: visible; height: auto; }
 }
 
-/* texto só para leitor de tela */
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-
-/* ====================================================================
-   r8: noticias, downloads, contador e emendas suaves
-   ==================================================================== */
+/* ---------- notícias, downloads, contador e emendas ---------- */
 
 /* ---------- editoria e manchetes ---------- */
-.editoria { display: block; margin-bottom: .7rem; font-family: var(--texto); font-size: 1rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; text-transform: none; color: var(--acento); }
+.editoria { display: block;  font-family: var(--texto);  font-weight: 600; line-height: 1.3; letter-spacing: 0; text-transform: none; color: var(--acento); }
 .faixa .faixa-cabeca h2, .contagem h2 { font-size: clamp(2.1rem, 4.8vw, 3.4rem); line-height: .98; text-wrap: balance; }
 .temporada h3 .editoria { font-size: .85rem; margin-bottom: .45rem; }
 
 /* ---------- emendas: sem linhas duras entre os segmentos ---------- */
-.ticker { border-block: 0; background: linear-gradient(180deg, transparent, var(--sup) 35% 65%, transparent); padding-block: .85rem; }
+
 .paginacao, .rodape { border-top: 0; }
 .rodape { position: relative; }
-.rodape::before { content: ""; position: absolute; top: 0; left: 8%; right: 8%; height: 1px; background: linear-gradient(90deg, transparent, var(--regua-cor), transparent); }
+.rodape::before { content: ""; position: absolute; top: 0;   height: 1px;  }
 
-/* clarões que atravessam a fronteira entre uma seção e a outra */
 .faixa, .contagem { position: relative; }
 main > .faixa::before, .contagem::before {
-  content: "";
+
   position: absolute;
   inset: -16rem 0;
   z-index: -1;
@@ -1716,20 +1454,17 @@ main > .faixa::before, .contagem::before {
 main > .faixa:nth-of-type(even)::before { --clarao-x: 88%; }
 .contagem::before { --clarao-x: 66%; }
 
-/* ---------- contagem regressiva (só CSS) ---------- */
+/* ---------- contagem regressiva ---------- */
 .contagem { padding-block: var(--respiro); }
 .contagem h2 { margin: 0 0 .5em; max-width: 18ch; }
 .contagem p { max-width: 60ch; }
 .contagem-carro { position: relative; margin: 1.5rem 0 0; }
-.contagem-carro::after { content: ""; position: absolute; z-index: -1; left: 6%; right: 6%; bottom: 8%; height: 18%; background: radial-gradient(closest-side, rgba(216, 15, 30, .45), transparent); }
-.contagem-carro img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .4)); }
-.cd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 1.6vw, 18px); max-width: 46rem; margin: 1.5rem auto 1rem; padding: 0; list-style: none; text-align: center; }
-.cd li { padding: .9rem .25rem; background: linear-gradient(180deg, var(--sup), transparent); border-top: 4px solid var(--acento); }
+.contagem-carro::after {  position: absolute; z-index: -1; left: 6%; right: 6%; bottom: 8%; height: 18%; background: radial-gradient(closest-side, rgba(216, 15, 30, .45), transparent); }
+.contagem-carro img { display: block; width: 100%; height: auto;  }
+.cd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));  max-width: 46rem; margin: 1.5rem auto 1rem; padding: 0; list-style: none; text-align: center; }
+
 .cd-num { display: block; font-family: var(--titulo); font-size: clamp(2.6rem, 10vw, 6rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
 .cd-rotulo { display: block; font-size: clamp(.75rem, 2.6vw, 1rem); color: var(--texto-cor); }
-
-/* atrasos negativos posicionam cada relógio em 26 d 14 h 37 min 52 s (ver CONTADOR em gen/build.py).
-   !important: o relógio é informação e continua com movimento reduzido */
 
 @supports (animation-timeline: view()) {
   @media screen and (prefers-reduced-motion: no-preference) {
@@ -1741,80 +1476,31 @@ main > .faixa:nth-of-type(even)::before { --clarao-x: 88%; }
 @keyframes carro-entra { from { opacity: 0; translate: 22% 0; } to { opacity: 1; translate: 0 0; } }
 
 /* ---------- downloads ---------- */
-.arquivos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 10px; padding: 0; list-style: none; }
-.arquivos > li { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; padding: 1.4rem 1.25rem; background: linear-gradient(180deg, var(--sup), transparent); border-top: 4px solid var(--acento); }
+.arquivos {  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 10px; padding: 0; list-style: none; }
+.arquivos > li {  flex-direction: column;      }
 .arquivos .icone { width: 2.25rem; height: 2.25rem; color: var(--acento); }
 .arquivos h3, .arquivos p { margin: 0; }
-.arquivos .selo { margin-top: auto; }
+
 .skinpacks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); column-gap: 2.5rem; padding: 0; list-style: none; }
-.skinpacks > li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; gap: .75rem; min-height: 3.25rem; background: linear-gradient(90deg, transparent, var(--sup), transparent); }
+.skinpacks > li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; gap: .75rem; min-height: 3.25rem;  }
 .skinpacks b { color: var(--acento); font-family: var(--titulo); font-size: 1.4rem; }
 .skinpacks em { font-size: .9rem; color: var(--texto-cor); }
 
 @media print { .cd { display: none; } }
 
-
 .contagem + .faixa { padding-top: 0; }
-.arquivos { display: flex; flex-wrap: wrap; }
+.arquivos {  flex-wrap: wrap; }
 .arquivos > li { flex: 1 1 15rem; }
 @media (min-width: 1100px) { .arquivos > li { flex-basis: 0; } }
 .contagem-carro { max-width: 62rem; margin-inline: auto; }
-/* ====================================================================
-   r9: reportagem do campeão e chamada da próxima página
-   ==================================================================== */
-
+/* ---------- reportagem do campeão e chamada da próxima página ---------- */
 
 /* ---------- campeão: cartaz, trajetória, disputa ---------- */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@media (min-width: 960px) {
-
-
-}
-
 /* ---------- próxima página ---------- */
 .paginacao { position: relative; overflow: clip; padding: clamp(2rem, 6vw, 4rem) clamp(14px, 5vw, 72px) 1.5rem; color: var(--texto-cor); }
-.paginacao-proxima { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "texto setas"; align-items: center; gap: 1rem 2rem; max-width: 75rem; min-height: 13rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3.5rem); overflow: hidden; color: #FFFFFF; text-decoration: none; background: linear-gradient(105deg, #6F060E 0%, #B50B18 45%, #E31221 100%); clip-path: polygon(28px 0, 100% 0, calc(100% - 28px) 100%, 0 100%); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-/* textura de velocidade que corre no ponteiro e no foco */
-.paginacao-proxima::before { content: ""; position: absolute; inset: 0 -80px; z-index: -1; background: repeating-linear-gradient(115deg, transparent 0 26px, rgba(255, 255, 255, .07) 26px 40px); transition: translate .8s var(--suave); }
+.paginacao-proxima { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "texto setas"; align-items: center; gap: 1rem 2rem; max-width: 75rem;  margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3.5rem); overflow: hidden;  text-decoration: none;   -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.paginacao-proxima::before {  position: absolute; inset: 0 -80px; z-index: -1; background: repeating-linear-gradient(115deg, transparent 0 26px, rgba(255, 255, 255, .07) 26px 40px); transition: translate .8s var(--suave); }
 .paginacao-proxima:hover::before, .paginacao-proxima:focus-visible::before { translate: 80px 0; }
 .pag-texto { grid-area: texto; display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
 .pag-rotulo { font-size: 1rem; font-weight: 600; }
@@ -1848,19 +1534,11 @@ main > .faixa:nth-of-type(even)::before { --clarao-x: 88%; }
   @media screen and (prefers-reduced-motion: no-preference) {
     .paginacao-proxima { animation: surge linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
 
-
-
   }
 }
 @media print { .paginacao { display: none; } }
 
-
-@media (max-width: 599px) { }
-
-/* ====================================================================
-   r10: trajetória com duas paradas e mini-regulamento
-   ==================================================================== */
-
+/* ---------- trajetória e regulamento ---------- */
 
 .regulamento { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem 3rem; margin: 0; padding: 0; list-style: none; counter-reset: artigo; }
 .regulamento > li { counter-increment: artigo; padding-top: 1rem; border-top: 1px solid var(--regua); }
@@ -1870,44 +1548,31 @@ main > .faixa:nth-of-type(even)::before { --clarao-x: 88%; }
 .regulamento ul li + li { margin-top: .4rem; }
 .regulamento ul li::marker { color: var(--acento); }
 
-/* =====================================================================
-   r11: refino gráfico. Mesma estrutura e identidade, menos enfeite.
-   Divisores, tipografia e espaço no lugar de caixas, sombras e brilhos.
-   ===================================================================== */
 :root { --raio-ui: 3px; }
 
 h1, h2, h3 { text-wrap: balance; }
 p, li, dd { text-wrap: pretty; }
 
-/* Sem clarões, riscos, luzes e listras decorativas */
-main > .faixa::before, .contagem::before, .chamada::before, .cabecalho-pagina::after, .hero:not(.hero--foto)::before, .faixa-cabeca h2::before, .contagem-carro::after, .paginacao-proxima::before { content: none; }
+main > .faixa::before, .contagem::before, .chamada::before, .cabecalho-pagina::after, .faixa-cabeca h2::before, .contagem-carro::after, .paginacao-proxima::before { content: none; }
 
-/* Ícones apenas ilustrativos */
-.titulo-icone > .icone, .arquivos .icone, .numeros dt > .icone,
-.fluxo-antes li > .icone, .fluxo-site .icone, .modelos > li > .icone,
-.passos > li > .icone, .equipe-montadora > .icone { display: none; }
+.titulo-icone > .icone, .arquivos .icone, .numeros dt > .icone, .fluxo-antes li > .icone, .fluxo-site .icone, .modelos > li > .icone, .passos > li > .icone { display: none; }
 
-/* Cabeçalho de seção: um filete e o texto */
 .faixa .faixa-cabeca { border-top: 1px solid var(--regua); padding-top: 2rem; }
 .editoria { margin-bottom: .6rem; font-size: .9375rem; }
 
-/* Alvos de toque das temporadas */
 .subnav a { min-height: 44px; }
 .subnav a { display: flex; align-items: center; justify-content: center; }
 
-/* Abertura: uma faixa vermelha lisa no lugar da pintura */
 @media (min-width: 760px) {
   .hero--foto::before { background: linear-gradient(112deg, transparent 0 89%, var(--corrida) 89% 93.5%, transparent 93.5%); }
 }
 
-/* Botões */
 .botao { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 24px; font-size: 1.125rem; letter-spacing: .035em; border-radius: var(--raio-ui); transition: background-color .18s, border-color .18s, color .18s; }
 .botao:not(.contorno, .secundario) { padding-inline: 24px; clip-path: none; }
 .botao:hover { transform: none; box-shadow: none; }
 .botao:active { transform: translateY(1px); }
 .botao.secundario { background: transparent; }
 
-/* Placas e etiquetas */
 .ticker { background: none; border-block: 1px solid var(--regua); padding-block: 0; }
 .ticker-titulo { clip-path: none; }
 .ticker-lista li { font-size: 1.125rem; }
@@ -1915,12 +1580,8 @@ main > .faixa::before, .contagem::before, .chamada::before, .cabecalho-pagina::a
 .placa-num { border-radius: 2px; clip-path: none; transform: none; }
 .selo { border-radius: 2px; }
 
-/* Calendário: grade aberta, separada por filetes */
 .calendario { border-top-width: 2px; }
-.calendario:not(.calendario--mapas) > li:not(.cal-fase),
-.faixa > .container > .calendario:not(.calendario--compacto, .calendario--mapas) > li:not(.cal-fase) { margin-top: 0; padding: 0; background: none; border-top: 1px solid var(--regua); }
-.calendario:not(.calendario--mapas) > li > .cal-etapa { justify-content: flex-start; padding: 0; color: var(--acento); background: none; clip-path: none; }
-.calendario:not(.calendario--mapas) > li:hover { background-color: var(--sup); box-shadow: none; }
+
 .calendario.calendario--mapas { gap: 0 1.75rem; }
 .calendario.calendario--mapas > li:not(.cal-fase),
 .faixa .calendario.calendario--mapas > li:not(.cal-fase) { padding: 18px 0 22px; background: none; border-top: 1px solid var(--regua-forte); }
@@ -1928,7 +1589,6 @@ main > .faixa::before, .contagem::before, .chamada::before, .cabecalho-pagina::a
 .calendario--mapas > li:hover .cal-mapa { transform: none; }
 .calendario--mapas > li > .cal-etapa { min-width: 0; padding: 0; text-align: left; color: var(--acento); background: none; clip-path: none; }
 
-/* Overtake, pneus e blocos de texto */
 .ots { padding: 1.25rem 0 0; background: none; border: 0; border-top: 2px solid var(--regua-forte); border-radius: 0; box-shadow: none; }
 .ots-barra { height: 4px; }
 .pneu:hover i { transform: none; }
@@ -1938,19 +1598,16 @@ main > .faixa::before, .contagem::before, .chamada::before, .cabecalho-pagina::a
 .recolhivel > summary { min-height: 56px; padding: 14px 4px; background: none; border: 0; border-bottom: 1px solid var(--regua-forte); border-radius: 0; }
 .recolhivel > summary:hover { color: var(--acento); border-color: var(--realce); box-shadow: none; }
 
-/* Início: temporadas em colunas, sem caixa nem numeral gigante */
 .temporada::before { content: none; }
 .temporada.tema-s4 { padding: 20px 0 0; background: none; border-radius: 0; box-shadow: none; }
 .temporada.tema-s4 { border-top-width: 6px; }
 
-/* Antes e agora */
 .fluxo-antes li:nth-child(n) { display: block; width: 100%; padding: 14px 0; border: 0; border-top: 1px dashed var(--borda-campo); border-radius: 0; }
 .fluxo-site { padding: 8px 0 0; background: none; border: 0; border-top: 3px solid var(--corrida); border-radius: 0; box-shadow: none; }
 .fluxo-site a:hover { transform: none; }
 .fluxo-site a:hover strong { color: var(--acento); }
 .passos > li:hover > .icone { transform: none; }
 
-/* Equipes: colunas com filete, sem cartão */
 .equipes { column-gap: 2.75rem; row-gap: 2.5rem; }
 .equipes > li.equipe { padding: 0; overflow: visible; background: none; border: 0; border-top: 3px solid var(--realce); border-radius: 0; box-shadow: none; }
 .equipe > * { margin-inline: 0; }
@@ -1958,25 +1615,10 @@ main > .faixa::before, .contagem::before, .chamada::before, .cabecalho-pagina::a
 .equipes > li:first-child > .equipe-cabeca { margin: 0; padding: 14px 0 0; color: var(--fg); background: none; border-left: 0; }
 .equipes > li.equipe:first-child { border-top-color: var(--ouro); }
 
-/* Pódio */
 .podio-degrau { height: 5.5rem; font-size: clamp(2.75rem, 7vw, 4.25rem); }
 .podio-1 .podio-degrau { height: 8rem; background: #D9B458; border-top-color: #D9B458; }
 .podio-3 .podio-degrau { height: 4.25rem; }
 
-/* Campeão */
-
-
-
-
-
-
-
-
-
-
-
-
-/* Downloads: lista, uma linha por arquivo */
 .arquivos { display: block; border-bottom: 1px solid var(--regua); }
 .arquivos > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem 2rem; align-items: center; padding: 1.25rem 0; background: none; border-top: 1px solid var(--regua); }
 .arquivos .selo { margin-top: .35rem; justify-self: start; }
@@ -1986,26 +1628,21 @@ main > .faixa::before, .contagem::before, .chamada::before, .cabecalho-pagina::a
 }
 .skinpacks > li { background: none; border-bottom: 1px solid var(--regua); }
 
-/* Contador: números soltos, divididos por filetes */
 .cd { gap: 0; border-block: 1px solid var(--regua-forte); }
 .cd li { padding: 1.1rem .25rem 1rem; background: none; border: 0; }
 .cd li + li { border-left: 1px solid var(--regua); }
 .contagem-carro img { filter: none; }
 
-/* Próxima página: bloco liso */
 .paginacao-proxima { min-height: 9rem; color: #FFFFFF; background: #A80B16; clip-path: none; border-radius: var(--raio-ui); box-shadow: none; transition: background-color .2s; }
 .paginacao-proxima:hover { background: #8F0912; transform: none; box-shadow: none; }
 .pag-setas i + i { display: none; }
 
-/* Formulário */
 .formulario :where(input:not([type="submit"], [type="checkbox"], [type="radio"]), textarea, select) { border-radius: var(--raio-ui); }
 .formulario :where(input, textarea, select):hover { box-shadow: none; }
 
-/* Rodapé */
 .rodape::before { left: 0; right: 0; margin-inline: auto; width: min(1120px, 100% - var(--margem)); background: var(--regua-cor); }
 .rodape .rodape-links a { display: inline-block; padding-block: 5px; }
 
-/* Movimento contido: mesmas entradas, deslocamento curto */
 @keyframes surge { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
 @keyframes rola-sobe { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
 @keyframes rola-esquerda { from { opacity: 0; translate: -16px 0; } to { opacity: 1; translate: 0 0; } }
@@ -2017,11 +1654,6 @@ main > .faixa::before, .contagem::before, .chamada::before, .cabecalho-pagina::a
 .arquivos .selo.selo--breve { color: var(--fg-2); background: none; border-color: var(--borda-campo); }
 .podio .podio-degrau { align-items: center; padding-top: 0; }
 
-/* =====================================================================
-   r12: marcas. Logotipo a esquerda, nome ao lado, na cor do texto
-   (escuro no tema claro, claro no tema escuro), sem fundo nem moldura.
-   --alt acerta o peso visual de cada desenho, em relacao ao texto.
-   ===================================================================== */
 .marca-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .marca { display: inline-flex; align-items: center; gap: .45em; max-width: 100%; vertical-align: middle; line-height: 1.2; }
 .marca > svg { flex: none; width: auto; height: calc(var(--alt, 1.2) * 1em); }
@@ -2036,19 +1668,12 @@ main > .faixa::before, .contagem::before, .chamada::before, .cabecalho-pagina::a
 .marca--dodge { --alt: 1.15; }
 .marca--texto { font-weight: 600; }
 
-/* faixa de identificacao no topo das secoes */
 .marcas { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin-block: 1.5rem 0; padding: 0; }
 .marcas > li { display: flex; min-width: 0; }
 .marcas .marca { font-family: var(--titulo); font-size: 1.25rem; font-weight: 600; color: var(--fg); }
 .temporada > .marcas { gap: 8px; max-width: 100%; margin: 0 0 14px; }
 .temporada > .marcas .marca { font-size: 1.15rem; }
 
-/* =====================================================================
-   r14: apresentação do campeão da Season 3 (Início). Ordem de leitura:
-   CAMPEÃO, SALLES, a conquista, os resultados. Palco escuro nos dois
-   temas; ouro fosco só no título e nas vitórias. Efeitos contidos:
-   o destaque vem do tamanho, da posição e do espaço.
-   ===================================================================== */
 main > .faixa.s3 {
   --corte-palco: clamp(1.25rem, 3.5vw, 3.5rem);
   --ouro-s3: #CDB06C;
@@ -2074,9 +1699,7 @@ main > .faixa.s3::before { content: none; }
 
 /* ---------- palco: luz, velocidade e bandeira quadriculada ---------- */
 .s3-fundo { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: #151619; clip-path: polygon(0 var(--corte-palco), 100% 0, 100% calc(100% - var(--corte-palco)), 0 100%); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-/* luz ambiente, quase imperceptível */
 .s3-fundo::before { content: ""; position: absolute; inset: 0 0 auto; height: 48rem; background: radial-gradient(48% 46% at 50% 28%, rgba(255, 238, 205, .06), transparent 100%); }
-/* quadriculado da chegada, num canto só */
 .s3-fundo i { position: absolute; top: 0; width: min(26rem, 40vw); height: 20rem; background: conic-gradient(rgba(255, 255, 255, .06) 25%, transparent 0 50%, rgba(255, 255, 255, .06) 0 75%, transparent 0) 0 0 / 32px 32px; }
 .s3-fundo i:first-child { display: none; }
 .s3-fundo i + i { right: 0; -webkit-mask-image: radial-gradient(100% 100% at 100% 0, #000, transparent 70%); mask-image: radial-gradient(100% 100% at 100% 0, #000, transparent 70%); }
@@ -2137,7 +1760,6 @@ main > .faixa.s3 .s3-resultados > h3 { margin: 0 0 .75rem; font-size: clamp(1.75
 .r-demais { --cor: #3A3C43; --tinta: #F6F4EF; }
 .r-dns { --cor: repeating-linear-gradient(115deg, transparent 0 4px, rgba(255, 255, 255, .13) 4px 6px); --tinta: #BDBCC2; }
 .s3-etapas { margin: 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
-/* celular: uma linha por etapa, como folha de tempos; barra maior = posição melhor */
 .s3-etapas li { display: grid; grid-template-columns: 1.6rem 2.75rem minmax(0, 1fr) 3.6rem; grid-template-areas: "n mapa nome pos" "n mapa barra pos"; align-items: center; column-gap: .75rem; row-gap: .3rem; padding-block: .6rem; border-top: 1px solid var(--regua); }
 .s3-etapas .e-num { grid-area: n; font-family: var(--titulo); font-size: 1.15rem; font-weight: 600; color: var(--fg-2); }
 .s3-etapas .e-mapa { grid-area: mapa; display: block; width: 100%; height: 2rem; color: var(--fg-2); }
@@ -2154,7 +1776,6 @@ main > .faixa.s3 .s3-resultados > h3 { margin: 0 0 .75rem; font-size: clamp(1.75
 .s3 .botao.contorno { color: var(--fg); border-color: var(--fg); }
 .s3 .botao.contorno:hover { color: #111215; background: var(--fg); }
 
-/* os outros dois títulos do ano */
 .s3-titulos { display: grid; grid-template-columns: minmax(0, 1fr); margin: 3rem 0 0; padding: 0; list-style: none; border-block: 1px solid var(--regua); }
 .s3-titulos li { padding-block: 1.5rem; }
 .s3-titulos li + li { border-top: 1px solid var(--regua); }
@@ -2183,7 +1804,6 @@ main > .faixa.s3 .s3-disputa h4 { margin: 0 0 1rem; font-family: var(--titulo); 
   .s3-marcos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4rem; }
 }
 @media (min-width: 1100px) {
-  /* tela larga: torre de posições, quanto mais alta a coluna, melhor o resultado */
   .s3-etapas { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); column-gap: .45rem; }
   .s3-etapas li { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "torre" "mapa" "n" "nome"; grid-template-rows: 15rem 2.75rem auto 1fr; justify-items: center; row-gap: .4rem; padding: 0; border: 0; text-align: center; }
   .s3-etapas .e-barra { grid-area: torre; align-self: end; justify-self: stretch; display: flex; align-items: flex-end; height: calc((100% - 2.5rem) * var(--f)); margin: 0; }
@@ -2198,7 +1818,6 @@ main > .faixa.s3 .s3-disputa h4 { margin: 0 0 1rem; font-family: var(--titulo); 
   .s3-etapas .r-vitoria .e-nome { color: var(--fg); }
 }
 
-/* único movimento: as barras da disputa crescem na rolagem */
 @supports (animation-timeline: view()) {
   @media screen and (prefers-reduced-motion: no-preference) {
     .s3-disputa i { animation: g-crescer linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; transform-origin: left; }
@@ -2212,17 +1831,12 @@ main > .faixa.s3 .s3-disputa h4 { margin: 0 0 1rem; font-family: var(--titulo); 
   .s3-ouro { color: #CDB06C; background: none; }
 }
 
-/* abertura do calendário na inicial: título, subtítulo e descrição empilhados */
 .faixa-cabeca--calendario { margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
 .faixa-cabeca--calendario p { text-wrap: pretty; font-size: 1.0625rem; }
 .faixa-cabeca--calendario .cabeca-sub { margin: .6rem 0 .35rem; font-family: var(--titulo); font-size: clamp(1.4rem, 2.6vw, 1.75rem); font-weight: 600; line-height: 1.15; color: var(--fg); text-wrap: balance; }
 
-/* ====================================================================
-   comportamentos de js/main.js: só valem para o que o script cria ou marca
-   ==================================================================== */
 .js-oculto { display: none !important; }
 
-/* busca e filtro */
 .busca { display: grid; grid-template-columns: minmax(0, 28rem); gap: 6px; margin-block: 1rem 1.25rem; }
 .busca.container { grid-template-columns: minmax(0, 1fr); margin-block: 0 .75rem; }
 .busca.container > * { max-width: 28rem; }
@@ -2237,7 +1851,6 @@ main.buscando .faixa .faixa-cabeca h2 { font-size: 1.35rem; max-width: none; }
 main.buscando .faixa .faixa-cabeca p { display: none; }
 .equipe-pilotos li.achado { background: color-mix(in srgb, var(--acento) 20%, transparent); box-shadow: inset 3px 0 0 var(--acento); padding-inline: 10px; }
 
-/* atalhos de temporada presos logo abaixo do topo */
 @media (min-height: 481px) {
   .subnav-fixa { position: sticky; top: 57px; z-index: 18; clip-path: inset(0 -100vmax); }
   .subnav-fixa.presa { background: var(--m-claro, #FBFAF9) var(--m-escuro, #0D0E10); box-shadow: 0 0 0 100vmax var(--m-claro, #FBFAF9) var(--m-escuro, #0D0E10); }
@@ -2249,7 +1862,6 @@ main.buscando .faixa .faixa-cabeca p { display: none; }
 .subnav-fixa .subnav a { white-space: nowrap; }
 .subnav-fixa .subnav a[aria-current="true"] { color: var(--texto-cor); border-bottom-color: var(--corrida); }
 
-/* pausa da faixa de etapas: só aparece quando há movimento */
 .ticker-pausa { display: none; }
 @media screen and (prefers-reduced-motion: no-preference) {
   .ticker-pausa { display: block; flex: none; align-self: stretch; min-width: 44px; min-height: 44px; padding: 0 14px; font-family: var(--titulo); font-size: 1rem; font-weight: 600; text-transform: uppercase; color: var(--texto-cor); background: none; border: 0; border-left: 1px solid var(--regua-forte); cursor: pointer; }
@@ -2257,7 +1869,6 @@ main.buscando .faixa .faixa-cabeca p { display: none; }
   .ticker.ticker--parado .ticker-lista { animation-play-state: paused; }
 }
 
-/* formulário */
 .formulario .campo-erro { margin: 0; font-size: .95rem; font-weight: 500; color: var(--acento); }
 .formulario [aria-invalid="true"] { border-color: var(--acento); border-width: 2px; }
 .formulario-resultado { margin-top: 12px; font-weight: 700; }
@@ -2265,16 +1876,14 @@ main.buscando .faixa .faixa-cabeca p { display: none; }
 
 @media print { .busca, .ticker-pausa { display: none; } .subnav-fixa { position: static; } .js-oculto { display: revert !important; } .formulario .campo-erro.js-oculto { display: none !important; } }
 
-/* regulamento: ponto que a organização ainda não confirmou */
 .regulamento .a-confirmar { color: var(--texto-2); font-style: italic; }
 
-/* contagem: sem data, um aviso no lugar dos números; com data, a lista só aparece quando o script preenche */
 .cd[hidden] { display: none; }
 .cd-aviso { margin: 1.5rem 0 1rem; max-width: none; padding-block: 1.1rem; border-block: 1px solid var(--regua-forte); font-family: var(--titulo); font-size: clamp(1.5rem, 5vw, 2.5rem); font-weight: 600; line-height: 1.15; text-transform: uppercase; text-align: center; color: var(--texto-2); }
 .cd-aviso strong { display: block; font-size: 1.35em; font-weight: 800; color: var(--texto-cor); }
 .cd-data { text-align: center; margin-inline: auto; }
 
-/* capa com foto: escura nos dois temas. Os tokens são redeclarados aqui porque os de :root já chegam resolvidos.
+/* capa escura nos dois temas: os tokens são redeclarados porque os de :root já chegam resolvidos.
    Só na tela: no papel o fundo não sai, e o texto claro sumiria. */
 @media screen {
   .hero--foto {

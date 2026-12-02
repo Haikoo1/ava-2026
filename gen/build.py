@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Gera as 6 paginas do site da BRL. Uso: py gen/build.py brl
 
-Imagens sao opcionais e lidas de <pasta_saida>/img (hero.jpg, pistas/SLUG.svg,
-logos/CHAVE.svg|png, creditos.json). Sem o arquivo, a pagina usa desenho ou texto.
+As imagens vem de <pasta_saida>/img. Logo ausente vira o nome em texto; tracado de
+pista ausente deixa o espaco vazio; sem carro-s4.webp, a contagem sai sem a foto.
 """
 import datetime
 import json
@@ -22,7 +22,6 @@ MENU_ESQ = [("pilotos.html", "Pilotos"), ("campeonato.html", "Campeonato"), ("do
 MENU_DIR = [("sobre.html", "Sobre"), ("contato.html", "Contato")]
 MENU_RODAPE = [("index.html", "Início")] + MENU_ESQ + MENU_DIR
 
-# pasta de imagens da saida, definida em main()
 IMG = pathlib.Path("brl/img")
 
 # ordem das paginas: a paginacao no fim de cada uma segue esta volta
@@ -42,7 +41,6 @@ PISTA_DA_PAGINA = {
     "downloads.html": "Fuji", "sobre.html": "Kyalami", "contato.html": "Donington Park",
 }
 
-# derivados de data.py
 EQUIPE_CAMPEA, PONTOS_EQUIPE_CAMPEA = data.S3_EQUIPES[0]
 VICE_EQUIPE, PONTOS_VICE_EQUIPE = data.S3_EQUIPES[1]
 CAMPEAO, EQUIPE_DO_CAMPEAO, PONTOS_CAMPEAO = data.S3_PILOTOS[0]
@@ -56,15 +54,6 @@ MONTADORA_CAMPEA_S1 = data.S1_MONTADORAS[0][0]
 POSICAO_S1 = {nome: n for n, (nome, _) in enumerate(data.S1_PILOTOS, 1)}
 CORRIDAS_S1 = sum(len(corridas) for corridas in data.S1_CALENDARIO.values())
 FINAL_S1 = data.S1_CALENDARIO["champ4"][-1][1]
-
-# ornamento do hero sem foto: tracado inventado e linhas de velocidade, sem imitar pista real
-HERO_ARTE = """<svg class="hero-arte" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
-    <path class="hero-arte-tracado" pathLength="1" stroke-width="1.5" stroke-opacity=".28" stroke-linecap="round" d="M640 468C596 424 622 360 694 348C770 336 782 286 740 240C700 196 724 128 806 118C900 106 920 190 984 196C1052 202 1060 98 1124 112C1188 126 1182 236 1118 282C1052 330 1088 372 1130 414C1180 466 1134 534 1052 514C966 492 936 420 862 440C790 460 790 530 724 526C686 524 662 492 640 468Z"/>
-    <g class="hero-arte-linhas" stroke-width="1" stroke-opacity=".18">
-      <path d="M0 96H310"/><path d="M96 120H468"/><path d="M0 506H392"/><path d="M180 532H560"/><path d="M40 558H250"/>
-    </g>
-  </svg>"""
-
 
 # ---------------------------------------------------------------- imagens opcionais
 def slug(texto):
@@ -285,10 +274,9 @@ def moldura(fname, title, descricao, body):
 
 
 # ---------------------------------------------------------------- calendarios
-def calendario(etapas, compacto=False, inicio=1, com_mapas=False):
+def calendario(etapas, compacto=False, inicio=1):
     """etapas: dicts com 'etapa', 'pista' e, se houver, 'layout' e 'corrida'."""
     itens = []
-    tem_mapa = com_mapas
     for item in etapas:
         partes = ['<span class="cal-etapa">{}</span>'.format(escape(item["etapa"]))]
         if item.get("corrida"):
@@ -297,22 +285,13 @@ def calendario(etapas, compacto=False, inicio=1, com_mapas=False):
         if item.get("layout"):
             partes.append('<span class="cal-layout">{}</span>'.format(escape(item["layout"])))
         if tem_arquivo_mapa(item["pista"]):
-            tem_mapa = True
             partes.append('<span class="cal-mapa" aria-hidden="true">{}</span>'.format(desenho_pista(item["pista"])))
         itens.append("<li>{}</li>".format(" ".join(partes)))
-    classes = "calendario"
-    if compacto:
-        classes += " calendario--compacto"
-    if tem_mapa:
-        classes += " calendario--mapas"
+    classes = "calendario calendario--compacto calendario--mapas" if compacto else "calendario calendario--mapas"
     atributo_inicio = ' start="{}"'.format(inicio) if inicio != 1 else ""
     return f"""<ol class="{classes}"{atributo_inicio}>
 {juntar(itens, "      ")}
     </ol>"""
-
-
-def algum_mapa(pistas):
-    return any(tem_arquivo_mapa(p) for p in pistas)
 
 
 def numerar(pistas):
@@ -320,15 +299,13 @@ def numerar(pistas):
 
 
 def calendario_s4():
-    return calendario([{"etapa": c, "pista": p, "layout": l} for c, p, l in data.S4_CALENDARIO], com_mapas=True
-                      if any(tem_arquivo_mapa(p) for _, p, _ in data.S4_CALENDARIO) else False)
+    return calendario([{"etapa": c, "pista": p, "layout": l} for c, p, l in data.S4_CALENDARIO])
 
 
 def calendario_s1():
     fases = [("regular", "Fase regular"), ("playoffs", "Playoffs"), ("champ4", "Final do Champ 4")]
     blocos = []
     numero = 1
-    algum_mapa = any(tem_arquivo_mapa(local) for corridas in data.S1_CALENDARIO.values() for _, local in corridas)
     for chave, rotulo in fases:
         etapas = []
         inicio = numero
@@ -336,7 +313,7 @@ def calendario_s1():
             etapas.append({"etapa": str(numero), "corrida": corrida, "pista": local})
             numero += 1
         blocos.append('<h4 class="cal-fase">{}</h4>\n    {}'.format(
-            rotulo, calendario(etapas, compacto=True, inicio=inicio, com_mapas=algum_mapa)))
+            rotulo, calendario(etapas, compacto=True, inicio=inicio)))
     return "\n    ".join(blocos)
 
 
@@ -358,13 +335,8 @@ def cartao_temporada(numero, selos_marcas, encerrada, nome, titulo_materia, text
 
 
 def hero_inicio():
-    classes = "hero"
-    fundo = HERO_ARTE
-    if (IMG / "hero.jpg").is_file():
-        classes += " hero--foto"
-        fundo = '<img class="hero-foto" src="img/hero.jpg" srcset="img/hero-900.jpg 900w, img/hero.jpg 1600w" sizes="100vw" width="1600" height="1067" fetchpriority="high" decoding="async" alt="Foto de uma pista de corrida">'
-    return f"""<section class="{classes}">
-  {fundo}
+    return f"""<section class="hero hero--foto">
+  <img class="hero-foto" src="img/hero.jpg" srcset="img/hero-900.jpg 900w, img/hero.jpg 1600w" sizes="100vw" width="1600" height="1067" fetchpriority="high" decoding="async" alt="Foto de uma pista de corrida">
   <div class="container hero-grade">
     <div class="hero-texto">
       <h1>Temporada 4 leva a BRL ao Assetto Corsa</h1>
@@ -395,7 +367,6 @@ def ticker_s4():
 </div>"""
 
 
-# unidades do contador: classe e rotulo
 CONTADOR = (("d", "dias"), ("h", "horas"), ("m", "minutos"), ("s", "segundos"))
 
 
@@ -655,9 +626,8 @@ def podio_s3():
 
 
 def podio_s2():
-    por_nome = {p: (e, pts) for p, e, pts in data.S2_PILOTOS}
-    return podio("Pódio da temporada 2", [(p, data.S2_EQUIPES_INFO[por_nome[p][0]][0], "{} pts".format(por_nome[p][1]))
-                                           for p, *_ in data.S2_PILOTOS[:3]])
+    return podio("Pódio da temporada 2", [(p, data.S2_EQUIPES_INFO[e][0], "{} pts".format(pts))
+                                           for p, e, pts in data.S2_PILOTOS[:3]])
 
 
 def podio_s1():
@@ -748,7 +718,7 @@ def secao_s3():
     {charts.grafico_montadoras(temporada=3)}
 
     {titulo(3, "Calendário de {} etapas".format(len(etapas)), "calendario")}
-    {calendario(etapas, compacto=True, com_mapas=algum_mapa(data.S3_CALENDARIO))}""", "temporada-3", "s3")
+    {calendario(etapas, compacto=True)}""", "temporada-3", "s3")
 
 
 def secao_s2():
@@ -774,7 +744,7 @@ def secao_s2():
     </ul>
 
     {titulo(3, "Calendário de {} etapas".format(len(etapas)), "calendario")}
-    {calendario(etapas, compacto=True, com_mapas=algum_mapa(data.S2_CALENDARIO))}
+    {calendario(etapas, compacto=True)}
 
     <h3>Classificação final</h3>
     {podio_s2()}

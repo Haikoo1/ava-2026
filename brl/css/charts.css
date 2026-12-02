@@ -1,7 +1,4 @@
-/* Graficos da BRL (gerados por gen/charts.py).
-   As cores passam pelos tokens --g-*, definidos em "cores" logo abaixo a partir
-   dos tokens do style.css (o segundo valor de var() e reserva).
-   Texto nunca usa cor de serie: ouro e montadoras ficam so em barras e marcas. */
+/* marcação gerada por gen/charts.py. Cores pelos tokens --g-*, derivados dos de style.css */
 
 .grafico {
   container-type: inline-size;
@@ -26,10 +23,6 @@
 
 /* ---------- cores ---------- */
 
-/* Claro e escuro usam o interruptor do style.css (--m-claro / --m-escuro): o modo
-   ligado vale "initial" (usa o valor) e o outro fica vazio. Assim a regra de
-   seletores (sistema, botao invertido, impressao clara) existe num lugar so.
-   Sem o style.css, :where() deixa tudo no claro. */
 :where(:root) {
   --m-claro: initial;
   --m-escuro: ;
@@ -41,28 +34,23 @@
   --g-tx: var(--texto-cor, #0E1B2C);
   --g-tx2: var(--texto-2, #55616F);
   --g-regua: var(--regua-cor, #D9DFE6);
-  /* tema da temporada: .tema-sN no style.css, ja com valor para cada modo */
   --g-acento: var(--acento, var(--serie, #2F4A6D));
   --g-acento-forte: var(--acento-forte, #0E1B2C);
   --g-acento-escuro: var(--acento-sobre-escuro, #E0BE6A);
-  /* faixa do campeao: escura nos dois modos */
   --g-camp: var(--m-claro, #0E1B2C) var(--m-escuro, #332B14);
   --g-camp-trilho: var(--m-claro, #17283F) var(--m-escuro, #4A3F1E);
   --g-camp-2: var(--m-claro, #A9B6C6) var(--m-escuro, #C9BE9C);
   --g-camp-ouro: var(--ouro-claro, #E0BE6A);
   --g-ouro: var(--ouro, #B8902F);
-  /* montadoras: o nome vem sempre escrito */
   --g-ford: var(--ford, #1D4ED8);
   --g-honda: var(--honda, #C0152F);
   --g-toyota: var(--toyota, var(--honda, #C0152F));
   --g-chevrolet: var(--m-claro, #D97706) var(--m-escuro, #C27C0E);
-  /* comparativo: trio validado para daltonismo nos dois modos */
   --g-s1: var(--m-claro, #0D9488) var(--m-escuro, #2AA198);
   --g-s2: var(--m-claro, #B3121F) var(--m-escuro, #D9485F);
   --g-s3: var(--m-claro, #2563A8) var(--m-escuro, #3F7FE0);
 }
 
-/* temporada 3: no escuro o tema vira ouro, que aqui e reservado ao campeao */
 .tema-s3 .grafico {
   --g-acento: var(--serie, #2F4A6D);
   --g-acento-forte: var(--m-claro, #0E1B2C) var(--m-escuro, #B7CBE8);
@@ -105,7 +93,6 @@
   list-style: none;
 }
 
-/* celular: posicao, nome e valor na primeira linha; barra embaixo */
 .grafico .g-item {
   display: grid;
   grid-template-columns: 1.5rem minmax(0, 1fr) auto;
@@ -149,9 +136,8 @@
   font-size: 0.8125rem;
 }
 
-/* campeao: rotulo escrito + filete ouro; o texto continua escuro */
 .grafico .g-selo {
-  display: inline-block;
+
   margin-left: 0.25rem;
   padding: 0 0.3125rem;
   border: 1px solid var(--g-ouro);
@@ -185,7 +171,6 @@
   border: 0;
 }
 
-/* ancora o texto oculto dentro da linha, sem criar rolagem horizontal */
 .grafico .g-valor,
 .grafico .g-diferenca {
   position: relative;
@@ -206,15 +191,10 @@
 .grafico .g-preenchimento {
   display: block;
   height: 100%;
-  background: var(--g-acento);
+
   border-radius: 0 2px 2px 0;
 }
 
-.grafico .g-item--lider .g-preenchimento {
-  background: var(--g-ouro);
-}
-
-/* disputa do titulo: o trecho que falta fica visivel, separado por 2px */
 .grafico .g-barra--falta {
   background: var(--g-regua);
 }
@@ -229,10 +209,6 @@
 }
 
 /* ---------- montadoras ---------- */
-
-/* a marca vem sempre com o nome escrito: ford e honda tem a mesma luminosidade */
-
-
 
 .grafico--montadoras .g-item {
   grid-template-columns: minmax(0, 1fr) auto;
@@ -351,7 +327,7 @@
   }
 }
 
-/* ================= acabamento ================= */
+/* ---------- acabamento ---------- */
 
 .grafico .icone {
   display: inline-block;
@@ -366,7 +342,6 @@
   transform-origin: left center;
 }
 
-/* hierarquia: podio cheio, restante mais leve */
 .grafico--pilotos .g-preenchimento,
 .grafico--equipes .g-preenchimento,
 .grafico--duelos .g-preenchimento {
@@ -421,7 +396,6 @@
   border-right-color: var(--g-sup-2);
 }
 
-/* campeao: faixa escura, o ponto mais forte do grafico */
 .grafico .g-item--lider {
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
@@ -456,7 +430,6 @@
 .grafico .g-item--lider .g-preenchimento {
   background: var(--g-camp-ouro);
 }
-
 
 .grafico .g-selo {
   display: inline-flex;
@@ -548,7 +521,6 @@
   height: 0.75rem;
 }
 
-/* uma cor por temporada; o nome vem sempre escrito */
 .grafico--comparativo .g-item--s1 .g-preenchimento {
   background: var(--g-s1);
 }
@@ -650,7 +622,6 @@
   padding-left: 0.625rem;
 }
 
-/* pontas das trilhas: ponto cheio se subiu, vazado se caiu */
 .grafico .g-marco::after {
   content: "";
   position: absolute;
@@ -710,7 +681,6 @@
   font-weight: 500;
 }
 
-/* a seta do projeto aponta para a direita */
 .grafico .icone.g-icone--subiu {
   transform: rotate(-90deg);
 }
@@ -765,8 +735,6 @@
   transition: background-color 0.18s ease;
 }
 
-/* apontar um piloto (no desenho ou na tabela) isola a trilha dele.
-   Escopo no proprio figure, sem id: o grafico pode se repetir na pagina. */
 @media (hover: hover) {
   .grafico .g-tabela tbody tr:hover {
     background: var(--g-sup-2);
@@ -776,16 +744,7 @@
     opacity: 0.2;
   }
 
-  .grafico--evolucao:has(.g-t1:is(.g-marco, tr):hover) .g-t1:is(.g-trilha, .g-marco),
-  .grafico--evolucao:has(.g-t2:is(.g-marco, tr):hover) .g-t2:is(.g-trilha, .g-marco),
-  .grafico--evolucao:has(.g-t3:is(.g-marco, tr):hover) .g-t3:is(.g-trilha, .g-marco),
-  .grafico--evolucao:has(.g-t4:is(.g-marco, tr):hover) .g-t4:is(.g-trilha, .g-marco),
-  .grafico--evolucao:has(.g-t5:is(.g-marco, tr):hover) .g-t5:is(.g-trilha, .g-marco),
-  .grafico--evolucao:has(.g-t6:is(.g-marco, tr):hover) .g-t6:is(.g-trilha, .g-marco),
-  .grafico--evolucao:has(.g-t7:is(.g-marco, tr):hover) .g-t7:is(.g-trilha, .g-marco),
-  .grafico--evolucao:has(.g-t8:is(.g-marco, tr):hover) .g-t8:is(.g-trilha, .g-marco),
-  .grafico--evolucao:has(.g-t9:is(.g-marco, tr):hover) .g-t9:is(.g-trilha, .g-marco),
-  .grafico--evolucao:has(.g-t10:is(.g-marco, tr):hover) .g-t10:is(.g-trilha, .g-marco) {
+  .grafico--evolucao:has(.g-t1:is(.g-marco, tr):hover) .g-t1:is(.g-trilha, .g-marco), .grafico--evolucao:has(.g-t2:is(.g-marco, tr):hover) .g-t2:is(.g-trilha, .g-marco), .grafico--evolucao:has(.g-t3:is(.g-marco, tr):hover) .g-t3:is(.g-trilha, .g-marco), .grafico--evolucao:has(.g-t4:is(.g-marco, tr):hover) .g-t4:is(.g-trilha, .g-marco), .grafico--evolucao:has(.g-t5:is(.g-marco, tr):hover) .g-t5:is(.g-trilha, .g-marco), .grafico--evolucao:has(.g-t6:is(.g-marco, tr):hover) .g-t6:is(.g-trilha, .g-marco), .grafico--evolucao:has(.g-t7:is(.g-marco, tr):hover) .g-t7:is(.g-trilha, .g-marco) {
     opacity: 1;
   }
 }
@@ -937,7 +896,6 @@
   margin: 0;
 }
 
-/* celular: fases empilhadas, ligadas por um traco dourado */
 .grafico .g-fase + .g-fase::before {
   content: "";
   display: block;
@@ -1056,7 +1014,6 @@
   }
 }
 
-/* largo: tres colunas com linhas da mesma altura; cada traco liga o mesmo piloto */
 @container (min-width: 40rem) {
   .grafico .g-chave {
     --g-vao: 2rem;
@@ -1112,9 +1069,6 @@
     background: var(--g-ouro);
   }
 }
-
-/* ---------- movimento: so com suporte e sem pedido de reducao.
-   Fora disso as barras e trilhas ja aparecem completas. ---------- */
 
 @supports (animation-timeline: view()) {
   @media screen and (prefers-reduced-motion: no-preference) {
@@ -1185,10 +1139,6 @@
   }
 }
 
-/* ====================================================================
-   r10: gráficos discretos. Barras finas, uma cor de destaque
-   (:root na frente para vencer os ajustes de style.css)
-   ==================================================================== */
 :root .grafico { padding-inline: 0; background: transparent; border: 0; border-top: 1px solid var(--g-regua); }
 :root .grafico figcaption { border-bottom: 0; padding-bottom: 0; }
 :root .grafico figcaption strong { font-size: 1.35rem; font-weight: 700; text-transform: none; }
@@ -1227,6 +1177,5 @@
 :root .grafico .g-vaga--campeao .g-como { color: var(--g-tx2); }
 @media (forced-colors: active) { :root .grafico .g-item .g-preenchimento { background: CanvasText; } }
 
-/* r12: montadora com logotipo no lugar do quadrado de cor */
 .grafico .g-montadora .marca { gap: .35em; }
 .grafico .g-titular .marca { gap: .4em; }

@@ -92,7 +92,6 @@ S4_CALENDARIO = [
 # estava sendo reformulada.
 S2_NOME = "Viper Festival of Speed"
 S2_SIMULADOR = "rFactor 1"
-S2_TEMA = "vermelha com detalhes brancos"
 # Os dois modelos tem o mesmo desempenho (diferenca so visual). Chamada de "multiclasse",
 # mas todos largavam juntos, num grid unico, SEM classificacao separada por classe.
 S2_MODELOS = {"competition": "Viper Competition Coupé", "gts": "Viper GTS-R"}
